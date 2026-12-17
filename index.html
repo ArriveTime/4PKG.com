@@ -1,0 +1,6086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4PKG.com | Every Package. Every Carrier. One Destination.</title>
+<meta name="description" content="Track packages, find shipping carriers, calculate dimensional weight, locate shipping centers and discover worldwide logistics resources. Free access. No registration.">
+<meta name="keywords" content="package tracking, parcel tracking, shipping, UPS, FedEx, USPS, DHL, international shipping, package delivery, logistics, courier, shipping calculator, 4PKG">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#081524">
+<link rel="canonical" href="https://4pkg.com/">
+<meta property="og:title" content="4PKG.com — Every Package. Every Carrier. One Destination.">
+<meta property="og:description" content="Your global shipping and delivery resource center. Track. Ship. Compare. Deliver.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://4pkg.com/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1600&q=90">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23081524'/%3E%3Cpath d='M20 30L50 15L80 30V70L50 85L20 70Z' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3Cpath d='M20 30L50 46L80 30M50 46V85' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"WebSite",
+"name":"4PKG.com",
+"url":"https://4pkg.com/",
+"description":"Independent worldwide package tracking, shipping tools and logistics resource directory.",
+"inLanguage":"en"
+}
+</script>
+
+<!--
+4PKG.COM
+EVERY PACKAGE. EVERY CARRIER. ONE DESTINATION.
+
+Complete single-file GitHub Pages website.
+
+No Firebase.
+No mandatory registration.
+No required paid API keys.
+
+Tracking searches connect to official carrier websites.
+Carrier identification is based on possible number formats.
+No fabricated shipment status or delivery estimates.
+Saved packages remain in local browser storage.
+Shipping calculations are estimates, not carrier quotations.
+News depends on external feed availability.
+Photography is externally hosted.
+Review image rights and external service terms before monetization.
+Trademark clearance and production browser testing remain unverified.
+-->
+
+<style>
+
+:root{
+--bg:#081524;
+--dark:#050d18;
+--panel:#102438;
+--panel2:#172e46;
+--blue:#38bdf8;
+--blue2:#0284c7;
+--white:#f5f9ff;
+--muted:#b1c2d4;
+--green:#4ade80;
+--orange:#fbbf24;
+--border:rgba(125,183,225,.19);
+--shadow:0 20px 55px rgba(0,0,0,.3);
+--radius:18px;
+}
+
+*{box-sizing:border-box}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:100px;
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--white);
+font-family:Inter,Arial,sans-serif;
+line-height:1.65;
+}
+
+a{
+color:inherit;
+text-decoration:none;
+}
+
+button,input,select,textarea{
+font:inherit;
+}
+
+button{cursor:pointer}
+
+button:disabled{
+opacity:.55;
+cursor:not-allowed;
+}
+
+img{
+display:block;
+width:100%;
+}
+
+h1,h2,h3,h4,p{
+margin-top:0;
+}
+
+h1,h2,h3{
+line-height:1.15;
+}
+
+h2{
+font-family:"Barlow Condensed",Arial,sans-serif;
+font-size:clamp(38px,5vw,65px);
+font-weight:700;
+margin-bottom:18px;
+text-transform:uppercase;
+}
+
+h3{
+font-size:20px;
+}
+
+p{
+color:var(--muted);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible{
+outline:3px solid var(--blue);
+outline-offset:4px;
+}
+
+.container{
+width:min(1360px,92%);
+margin:auto;
+}
+
+.section{
+padding:75px 0;
+}
+
+.alt{
+background:#0c1d30;
+}
+
+.blue{
+color:var(--blue);
+}
+
+.green{
+color:var(--green);
+}
+
+.small{
+font-size:12px;
+}
+
+.center{
+text-align:center;
+}
+
+.hidden{
+display:none!important;
+}
+
+.heading{
+max-width:850px;
+margin-bottom:30px;
+}
+
+.eyebrow{
+display:block;
+color:var(--blue);
+font-size:11px;
+font-weight:800;
+letter-spacing:2.5px;
+text-transform:uppercase;
+margin-bottom:12px;
+}
+
+.grid2,.grid3,.grid4{
+display:grid;
+gap:20px;
+}
+
+.grid2{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.grid3{
+grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.grid4{
+grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.card{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:var(--radius);
+padding:25px;
+box-shadow:var(--shadow);
+}
+
+.actions{
+display:flex;
+align-items:center;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+padding:13px 20px;
+border:1px solid transparent;
+border-radius:9px;
+font-size:13px;
+font-weight:800;
+transition:.2s;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+}
+
+.primary{
+background:linear-gradient(120deg,#7dd3fc,#38bdf8);
+color:#061727;
+}
+
+.secondary{
+background:#203b56;
+border-color:var(--border);
+color:var(--white);
+}
+
+.outline{
+background:transparent;
+border-color:var(--blue);
+color:var(--blue);
+}
+
+.danger{
+background:#422534;
+color:#fda4af;
+border-color:#704052;
+}
+
+.btn-small{
+padding:9px 13px;
+font-size:12px;
+}
+
+.topbar{
+background:#082f49;
+border-bottom:1px solid #164e63;
+padding:9px 15px;
+font-size:11px;
+font-weight:800;
+letter-spacing:2px;
+text-align:center;
+color:#bae6fd;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:1000;
+background:rgba(5,13,24,.96);
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--border);
+}
+
+.navbar{
+min-height:83px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.logo{
+display:inline-flex;
+align-items:center;
+gap:9px;
+font-size:35px;
+font-weight:900;
+letter-spacing:-2px;
+white-space:nowrap;
+}
+
+.logo small{
+font-size:15px;
+letter-spacing:0;
+color:var(--muted);
+}
+
+.logo-icon{
+width:42px;
+height:42px;
+color:var(--blue);
+}
+
+nav{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+nav a{
+font-size:12px;
+font-weight:700;
+color:var(--muted);
+}
+
+nav a:hover{
+color:var(--blue);
+}
+
+#menuButton{
+display:none;
+}
+
+.hero{
+position:relative;
+min-height:720px;
+display:flex;
+align-items:center;
+background-color:#112e46;
+background-image:
+linear-gradient(90deg,rgba(5,13,24,.96),rgba(5,13,24,.7) 45%,rgba(5,13,24,.15)),
+url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2800&q=92');
+background-size:cover;
+background-position:center;
+overflow:hidden;
+}
+
+.hero:after{
+content:"";
+position:absolute;
+inset:auto 0 0;
+height:130px;
+background:linear-gradient(transparent,var(--bg));
+pointer-events:none;
+}
+
+.hero-content{
+position:relative;
+z-index:1;
+max-width:920px;
+padding:85px 0 110px;
+}
+
+.hero-label{
+display:inline-block;
+border:1px solid rgba(56,189,248,.5);
+border-radius:30px;
+padding:8px 16px;
+color:#bae6fd;
+font-size:11px;
+font-weight:800;
+letter-spacing:2px;
+margin-bottom:20px;
+background:rgba(8,47,73,.5);
+}
+
+.hero h1{
+font-family:"Barlow Condensed",Arial,sans-serif;
+font-size:clamp(52px,8vw,108px);
+font-weight:800;
+line-height:.98;
+text-transform:uppercase;
+letter-spacing:-1px;
+margin-bottom:24px;
+}
+
+.hero h1 span{
+display:block;
+color:var(--blue);
+}
+
+.hero p{
+font-size:19px;
+color:#dce9f5;
+max-width:700px;
+}
+
+.hero-tracking{
+background:rgba(12,29,48,.95);
+border:1px solid rgba(56,189,248,.4);
+border-radius:16px;
+padding:23px;
+max-width:820px;
+box-shadow:0 15px 70px rgba(0,0,0,.4);
+margin-top:30px;
+}
+
+.tracking-row{
+display:flex;
+gap:10px;
+}
+
+.tracking-row input{
+flex:1;
+min-width:0;
+background:white;
+color:#102438;
+font-size:17px;
+font-weight:600;
+}
+
+.tracking-row input::placeholder{
+color:#64748b;
+}
+
+.tracking-row button{
+min-width:140px;
+}
+
+.hero-features{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+font-size:12px;
+color:#d3e4f3;
+margin-top:25px;
+}
+
+.quick-grid{
+position:relative;
+z-index:2;
+margin-top:-30px;
+}
+
+.quick-card{
+background:linear-gradient(145deg,#1a3853,#102438);
+border:1px solid var(--border);
+border-radius:16px;
+padding:24px;
+box-shadow:var(--shadow);
+transition:.2s;
+}
+
+.quick-card:hover{
+border-color:var(--blue);
+transform:translateY(-4px);
+}
+
+.quick-icon{
+font-size:32px;
+margin-bottom:12px;
+}
+
+.quick-card strong{
+display:block;
+font-size:19px;
+margin-bottom:7px;
+}
+
+.quick-card p{
+font-size:12px;
+margin:0;
+}
+
+.livebar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:16px;
+flex-wrap:wrap;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:12px;
+padding:17px 22px;
+margin-top:25px;
+font-size:13px;
+}
+
+.live-dot{
+display:inline-block;
+width:8px;
+height:8px;
+background:var(--green);
+border-radius:50%;
+margin-right:8px;
+}
+
+label{
+display:block;
+font-size:13px;
+font-weight:700;
+margin-bottom:8px;
+}
+
+input,select,textarea{
+width:100%;
+min-height:48px;
+padding:12px 14px;
+background:#091a2b;
+color:var(--white);
+border:1px solid var(--border);
+border-radius:9px;
+color-scheme:dark;
+}
+
+input::placeholder,
+textarea::placeholder{
+color:#9aafc3;
+}
+
+textarea{
+min-height:120px;
+resize:vertical;
+}
+
+.field{
+margin-bottom:17px;
+}
+
+.result{
+background:#091a2b;
+border:1px solid var(--border);
+border-radius:12px;
+padding:20px;
+margin-top:18px;
+overflow-wrap:anywhere;
+}
+
+.status{
+color:var(--muted);
+font-size:13px;
+margin:14px 0;
+}
+
+.result-value{
+font-size:35px;
+font-weight:800;
+color:var(--blue);
+line-height:1.3;
+}
+
+.photo-card{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:var(--radius);
+overflow:hidden;
+box-shadow:var(--shadow);
+}
+
+.photo-card img{
+height:250px;
+object-fit:cover;
+}
+
+.photo-body{
+padding:24px;
+}
+
+.photo-body p{
+font-size:14px;
+}
+
+.carrier-card{
+position:relative;
+display:flex;
+flex-direction:column;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:14px;
+padding:22px;
+}
+
+.carrier-card h3{
+padding-right:30px;
+margin-bottom:12px;
+}
+
+.carrier-card p{
+font-size:13px;
+flex:1;
+}
+
+.carrier-mark{
+display:flex;
+align-items:center;
+justify-content:center;
+width:52px;
+height:52px;
+border-radius:12px;
+background:#203b56;
+color:var(--blue);
+font-size:19px;
+font-weight:900;
+margin-bottom:15px;
+}
+
+.category{
+color:var(--blue);
+font-size:10px;
+font-weight:800;
+letter-spacing:1.4px;
+text-transform:uppercase;
+margin-bottom:8px;
+}
+
+.filterbar{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin:18px 0;
+}
+
+.filter{
+background:#1b334b;
+border:1px solid var(--border);
+border-radius:30px;
+color:var(--muted);
+padding:9px 15px;
+font-size:12px;
+font-weight:800;
+}
+
+.filter.active{
+background:var(--blue);
+color:#071727;
+}
+
+.favorite{
+position:absolute;
+right:13px;
+top:13px;
+background:#091a2b;
+color:var(--muted);
+border:1px solid var(--border);
+border-radius:9px;
+width:35px;
+height:35px;
+font-size:20px;
+}
+
+.favorite.saved{
+color:var(--orange);
+}
+
+.package-item{
+background:#091a2b;
+border:1px solid var(--border);
+border-radius:12px;
+padding:20px;
+margin-bottom:13px;
+overflow-wrap:anywhere;
+}
+
+.package-number{
+font-size:15px;
+font-weight:700;
+color:var(--blue);
+letter-spacing:.5px;
+}
+
+.package-item p{
+font-size:12px;
+margin:8px 0;
+}
+
+.metric{
+background:#091a2b;
+border:1px solid var(--border);
+border-radius:12px;
+padding:18px;
+}
+
+.metric strong{
+display:block;
+font-size:26px;
+color:var(--blue);
+}
+
+.metric span{
+font-size:12px;
+color:var(--muted);
+}
+
+.news-card{
+display:flex;
+flex-direction:column;
+min-height:200px;
+}
+
+.news-card h3{
+font-size:17px;
+line-height:1.45;
+margin:10px 0;
+}
+
+.news-card a{
+color:var(--blue);
+font-size:13px;
+font-weight:800;
+margin-top:auto;
+}
+
+.news-date{
+font-size:11px;
+color:var(--muted);
+}
+
+.image-banner{
+min-height:430px;
+display:flex;
+align-items:flex-end;
+background-color:#16324b;
+background-size:cover;
+background-position:center;
+border-radius:24px;
+overflow:hidden;
+}
+
+.image-banner-content{
+width:100%;
+padding:40px;
+background:linear-gradient(0deg,rgba(5,13,24,.98),rgba(5,13,24,.15));
+}
+
+.callout{
+background:linear-gradient(130deg,#113c5b,#102438);
+border:1px solid rgba(56,189,248,.25);
+border-radius:22px;
+padding:38px;
+}
+
+details{
+background:#102438;
+border:1px solid var(--border);
+border-radius:12px;
+padding:17px;
+margin-bottom:12px;
+}
+
+summary{
+cursor:pointer;
+font-weight:800;
+}
+
+details p{
+margin:14px 0 0;
+}
+
+.network{
+display:block;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:13px;
+padding:22px;
+}
+
+.network:hover{
+border-color:var(--blue);
+}
+
+.network strong{
+display:block;
+color:var(--blue);
+margin-bottom:6px;
+}
+
+.network span{
+font-size:13px;
+color:var(--muted);
+}
+
+footer{
+background:var(--dark);
+border-top:1px solid var(--border);
+padding:55px 0 25px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:1.5fr 1fr 1fr 1fr;
+gap:30px;
+}
+
+.footer-grid h4{
+color:var(--blue);
+}
+
+.footer-grid a:not(.logo){
+display:block;
+font-size:13px;
+color:var(--muted);
+margin-bottom:10px;
+}
+
+.footer-bottom{
+border-top:1px solid var(--border);
+margin-top:30px;
+padding-top:25px;
+font-size:12px;
+color:var(--muted);
+}
+
+.toast{
+position:fixed;
+bottom:25px;
+left:50%;
+transform:translateX(-50%);
+background:var(--blue);
+color:#071727;
+padding:14px 22px;
+border-radius:10px;
+font-size:14px;
+font-weight:800;
+z-index:3000;
+max-width:90%;
+text-align:center;
+box-shadow:var(--shadow);
+}
+
+.backtop{
+position:fixed;
+bottom:20px;
+right:20px;
+width:45px;
+height:45px;
+border:0;
+border-radius:10px;
+background:var(--blue);
+color:#071727;
+font-size:20px;
+font-weight:900;
+z-index:900;
+}
+
+.skip{
+position:absolute;
+top:-100px;
+left:10px;
+padding:12px;
+background:var(--blue);
+color:#071727;
+z-index:9999;
+}
+
+.skip:focus{
+top:10px;
+}
+
+@media(max-width:1100px){
+
+nav{
+gap:12px;
+}
+
+nav a{
+font-size:11px;
+}
+
+.grid4{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+}
+
+@media(max-width:850px){
+
+#menuButton{
+display:inline-flex;
+}
+
+nav{
+display:none;
+position:absolute;
+top:83px;
+left:0;
+right:0;
+padding:24px;
+background:#081524;
+flex-direction:column;
+align-items:stretch;
+border-bottom:1px solid var(--border);
+}
+
+nav.open{
+display:flex;
+}
+
+nav a{
+font-size:15px;
+padding:7px;
+}
+
+.grid3{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.footer-grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.hero{
+min-height:680px;
+}
+
+}
+
+@media(max-width:560px){
+
+.section{
+padding:48px 0;
+}
+
+.grid2,.grid3{
+grid-template-columns:1fr;
+}
+
+.grid4{
+gap:10px;
+}
+
+.hero h1{
+font-size:58px;
+}
+
+.hero-content{
+padding:65px 0 90px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+.tracking-row{
+flex-direction:column;
+}
+
+.logo{
+font-size:28px;
+}
+
+.logo-icon{
+width:33px;
+height:33px;
+}
+
+.quick-card{
+padding:17px;
+}
+
+.quick-card strong{
+font-size:16px;
+}
+
+.card{
+padding:20px;
+}
+
+.callout,.image-banner-content{
+padding:23px;
+}
+
+.photo-card img{
+height:220px;
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+html{
+scroll-behavior:auto;
+}
+
+*{
+animation:none!important;
+transition:none!important;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="#main" class="skip">Skip to main content</a>
+
+<div class="topbar">
+GLOBAL SHIPPING RESOURCES • FREE ACCESS • NO REGISTRATION
+</div>
+
+<header>
+
+<div class="container navbar">
+
+<a href="#" class="logo" aria-label="4PKG.com home">
+
+<svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+<path d="M5 13L24 3L43 13V35L24 45L5 35Z" stroke="currentColor" stroke-width="2.5"/>
+<path d="M5 13L24 23L43 13M24 23V45M14 8L33 18" stroke="currentColor" stroke-width="2.5"/>
+</svg>
+
+<span><span class="blue">4</span>PKG<small>.COM</small></span>
+
+</a>
+
+<nav id="navigation" aria-label="Main navigation">
+
+<a href="#tracking">Track Package</a>
+<a href="#packages">My Packages</a>
+<a href="#shipping">Compare Shipping</a>
+<a href="#locator">Find Locations</a>
+<a href="#calculators">Calculators</a>
+<a href="#international">International</a>
+<a href="#directory">Carriers</a>
+<a href="#news">News</a>
+
+</nav>
+
+<button id="menuButton" class="btn secondary" aria-expanded="false">
+☰ Menu
+</button>
+
+</div>
+
+</header>
+
+<main id="main">
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-content">
+
+<div class="hero-label">
+YOUR GLOBAL SHIPPING & DELIVERY CENTER
+</div>
+
+<h1>
+Every Package.
+Every Carrier.
+<span>One Destination.</span>
+</h1>
+
+<p>
+Track. Ship. Compare. Deliver.
+</p>
+
+<p style="font-size:15px;max-width:620px">
+Your independent gateway to worldwide package tracking, shipping carriers, delivery resources and logistics tools.
+</p>
+
+<div class="hero-tracking">
+
+<form id="heroTrackingForm">
+
+<label for="heroTrackingNumber">
+TRACK YOUR PACKAGE
+</label>
+
+<div class="tracking-row">
+
+<input id="heroTrackingNumber"
+placeholder="Enter your tracking number"
+maxlength="100"
+autocomplete="off"
+spellcheck="false"
+required>
+
+<button type="submit" class="btn primary">
+TRACK PACKAGE →
+</button>
+
+</div>
+
+</form>
+
+<p class="small" style="margin:12px 0 0">
+Find possible carriers and continue to official tracking websites.
+</p>
+
+</div>
+
+<div class="hero-features">
+
+<span>✓ Worldwide Resources</span>
+<span>✓ Free Shipping Tools</span>
+<span>✓ No Account Required</span>
+<span>✓ Official Carrier Links</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="container quick-grid">
+
+<div class="grid4">
+
+<a href="#tracking" class="quick-card">
+<div class="quick-icon">📦</div>
+<strong>Track a Package</strong>
+<p>Access official carrier tracking services.</p>
+</a>
+
+<a href="#shipping" class="quick-card">
+<div class="quick-icon">🚚</div>
+<strong>Compare Shipping</strong>
+<p>Explore shipping options and official rates.</p>
+</a>
+
+<a href="#locator" class="quick-card">
+<div class="quick-icon">📍</div>
+<strong>Find Locations</strong>
+<p>Discover nearby shipping and drop-off centers.</p>
+</a>
+
+<a href="#calculators" class="quick-card">
+<div class="quick-icon">📐</div>
+<strong>Shipping Calculators</strong>
+<p>Calculate package volume and dimensional weight.</p>
+</a>
+
+</div>
+
+<div class="livebar">
+
+<strong class="blue">
+<span class="live-dot"></span>4PKG SHIPPING CENTER
+</strong>
+
+<span id="localClock">Loading time...</span>
+
+<span>UTC: <strong id="utcClock"></strong></span>
+
+<a href="#news" class="blue">Logistics News →</a>
+
+</div>
+
+</div>
+
+<section class="section" id="tracking">
+
+<div class="container">
+
+<div class="heading">
+
+<span class="eyebrow">Your package. Your information.</span>
+
+<h2>Universal <span class="blue">Tracking Center</span></h2>
+
+<p>
+Enter a tracking number to identify possible shipping carriers and access their official tracking services.
+</p>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>Find Your Shipment</h3>
+
+<form id="trackingForm">
+
+<div class="field">
+
+<label for="trackingNumber">Tracking number</label>
+
+<input id="trackingNumber"
+maxlength="100"
+autocomplete="off"
+spellcheck="false"
+placeholder="Enter tracking number"
+required>
+
+</div>
+
+<div class="field">
+
+<label for="trackingCarrier">Shipping carrier</label>
+
+<select id="trackingCarrier">
+<option value="auto">Suggest Possible Carriers</option>
+</select>
+
+</div>
+
+<div class="actions">
+
+<button type="submit" class="btn primary">
+Find Tracking Options
+</button>
+
+<button type="button" id="pasteTracking" class="btn secondary">
+Paste Number
+</button>
+
+</div>
+
+</form>
+
+<div id="trackingStatus" class="status" role="status">
+Enter your tracking number to begin.
+</div>
+
+<div id="trackingResults"></div>
+
+<div id="trackingSaveArea" class="result hidden">
+
+<div class="field">
+
+<label for="packageLabel">Package nickname — optional</label>
+
+<input id="packageLabel" maxlength="80" placeholder="New shoes, business order, birthday gift...">
+
+</div>
+
+<button id="savePackage" class="btn primary">
+Save to My Packages
+</button>
+
+</div>
+
+<p class="small" style="margin-top:20px">
+Tracking number formats can overlap between carriers. Suggestions are not confirmed carrier identifications. Shipment locations, delivery dates and tracking events are available directly from the selected carrier.
+</p>
+
+</div>
+
+<div class="photo-card">
+
+<img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1800&q=90"
+alt="Packages and delivery logistics"
+loading="lazy">
+
+<div class="photo-body">
+
+<span class="eyebrow">Worldwide package resources</span>
+
+<h3>From Dispatch to Destination</h3>
+
+<p>
+Whether you are receiving an online order, sending a gift or managing business shipments, 4PKG.com brings essential shipping resources together.
+</p>
+
+<p>
+Keep your tracking numbers organized and access carrier information without creating another online account.
+</p>
+
+<a href="#packages" class="btn secondary">
+Open My Packages
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section alt" id="packages">
+
+<div class="container">
+
+<div class="heading">
+
+<span class="eyebrow">Your personal shipping dashboard</span>
+
+<h2>My <span class="blue">Packages</span></h2>
+
+<p>
+Keep your tracking numbers together in one convenient place. Packages are saved locally in your browser.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="actions" style="justify-content:space-between">
+
+<h3 id="packageCount" style="margin:0">
+0 Saved Packages
+</h3>
+
+<div class="actions">
+
+<button id="exportPackages" class="btn secondary btn-small">
+Export List
+</button>
+
+<button id="clearPackages" class="btn danger btn-small">
+Clear All
+</button>
+
+</div>
+
+</div>
+
+<div class="field" style="margin-top:20px">
+
+<label for="packageSearch">Search saved packages</label>
+
+<input id="packageSearch" placeholder="Search nickname, carrier or tracking number">
+
+</div>
+
+<div id="packageList"></div>
+
+<a href="#tracking" class="btn primary">
++ Add a Package
+</a>
+
+<p class="small" style="margin-top:20px">
+This dashboard stores tracking references, not live shipment events. Tracking numbers may reveal shipment information. Avoid saving sensitive shipments on shared devices.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="shipping">
+
+<div class="container">
+
+<div class="heading">
+
+<span class="eyebrow">Find the right shipping option</span>
+
+<h2>Compare <span class="blue">Shipping Services</span></h2>
+
+<p>
+Explore official shipping calculators and services from major carriers. Obtain actual quotations directly from each provider.
+</p>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>Prepare Your Shipment</h3>
+
+<form id="shippingForm">
+
+<div class="grid2">
+
+<div class="field">
+
+<label for="shipFrom">Shipping from</label>
+
+<input id="shipFrom" required maxlength="100" placeholder="City, ZIP or country">
+
+</div>
+
+<div class="field">
+
+<label for="shipTo">Shipping to</label>
+
+<input id="shipTo" required maxlength="100" placeholder="City, ZIP or country">
+
+</div>
+
+</div>
+
+<div class="grid2">
+
+<div class="field">
+
+<label for="shipWeight">Package weight</label>
+
+<input id="shipWeight" type="number" min="0.01" max="100000" step="any" required placeholder="5">
+
+</div>
+
+<div class="field">
+
+<label for="shipWeightUnit">Weight unit</label>
+
+<select id="shipWeightUnit">
+<option value="lb">Pounds (lb)</option>
+<option value="kg">Kilograms (kg)</option>
+</select>
+
+</div>
+
+</div>
+
+<div class="field">
+
+<label for="shipService">Preferred service</label>
+
+<select id="shipService">
+<option>Economy shipping</option>
+<option>Standard shipping</option>
+<option>Express shipping</option>
+<option>Overnight shipping</option>
+<option>International shipping</option>
+<option>Freight shipping</option>
+</select>
+
+</div>
+
+<button type="submit" class="btn primary">
+Prepare Shipping Comparison
+</button>
+
+</form>
+
+<div id="shippingResults" class="result hidden">
+
+<h3>Your Shipment Summary</h3>
+
+<p id="shippingSummary"></p>
+
+<div class="actions">
+
+<button id="copyShipping" class="btn secondary btn-small">
+Copy Shipment Details
+</button>
+
+<a id="shippingWeb" class="btn outline btn-small" target="_blank" rel="noopener noreferrer">
+Explore Providers
+</a>
+
+</div>
+
+<p class="small" style="margin-top:15px">
+Use the official calculators below and enter your shipment details. Rates are not automatically retrieved.
+</p>
+
+</div>
+
+</div>
+
+<div class="photo-card">
+
+<img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1800&q=90"
+alt="Commercial transportation and logistics truck"
+loading="lazy">
+
+<div class="photo-body">
+
+<h3>Ship Smarter</h3>
+
+<p>
+Shipping prices depend on weight, dimensions, destination, service speed, surcharges and account-specific discounts.
+</p>
+
+<p>
+Compare total costs and delivery commitments before selecting a provider.
+</p>
+
+<a href="#calculators" class="btn secondary">
+Calculate Dimensional Weight
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="grid4" id="rateGrid" style="margin-top:25px"></div>
+
+</div>
+
+</section>
+
+<section class="section alt" id="locator">
+
+<div class="container">
+
+<div class="heading">
+
+<span class="eyebrow">Shipping services near you</span>
+
+<h2>Find a <span class="blue">Shipping Location</span></h2>
+
+<p>
+Find carrier stores, post offices, shipping centers, package lockers and authorized drop-off locations.
+</p>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>Worldwide Location Finder</h3>
+
+<form id="locatorForm">
+
+<div class="field">
+
+<label for="locationType">What are you looking for?</label>
+
+<select id="locationType">
+
+<option>Package shipping centers</option>
+<option>UPS Store</option>
+<option>FedEx shipping center</option>
+<option>USPS post office</option>
+<option>DHL service point</option>
+<option>Amazon Hub Locker</option>
+<option>Package drop off locations</option>
+<option>Packaging supplies stores</option>
+<option>Local courier services</option>
+<option>International freight forwarders</option>
+<option>Self service parcel lockers</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="locationInput">City, ZIP code or country</label>
+
+<input id="locationInput" maxlength="150" placeholder="Enter your location">
+
+</div>
+
+<div class="actions">
+
+<button type="submit" class="btn primary">
+Find Shipping Locations
+</button>
+
+<button type="button" id="locationGPS" class="btn secondary">
+Use My GPS
+</button>
+
+</div>
+
+</form>
+
+<div id="locationStatus" class="status" role="status">
+Enter a location or use your current location.
+</div>
+
+<div id="locationResults" class="result hidden">
+
+<h3 id="locationTitle"></h3>
+
+<div class="actions">
+
+<a id="locationGoogle" class="btn primary" target="_blank" rel="noopener noreferrer">
+Google Maps
+</a>
+
+<a id="locationApple" class="btn secondary" target="_blank" rel="noopener noreferrer">
+Apple Maps
+</a>
+
+<a id="locationBing" class="btn secondary" target="_blank" rel="noopener noreferrer">
+Bing Maps
+</a>
+
+<a id="locationWeb" class="btn outline" target="_blank" rel="noopener noreferrer">
+Web Search
+</a>
+
+</div>
+
+</div>
+
+<p class="small" style="margin-top:20px">
+Searches open external map services with real location listings. No external location API is required to generate search links.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Official Carrier Location Finders</h3>
+
+<div id="officialLocators"></div>
+
+<p class="small" style="margin-top:20px">
+Confirm operating hours, accepted package types and drop-off deadlines directly with the location.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="calculators">
+
+<div class="container">
+
+<div class="heading">
+
+<span class="eyebrow">Free professional shipping tools</span>
+
+<h2>Shipping <span class="blue">Calculators</span></h2>
+
+<p>
+Calculate package volume, dimensional weight, estimated billable weight and shipping cost per item.
+</p>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>Dimensional Weight Calculator</h3>
+
+<p class="small">
+Dimensional weight estimates the space a package occupies relative to its actual weight.
+</p>
+
+<form id="dimensionForm">
+
+<div class="field">
+
+<label for="dimensionUnit">Measurement system</label>
+
+<select id="dimensionUnit">
+
+<option value="imperial">Inches and pounds</option>
+<option value="metric">Centimeters and kilograms</option>
+
+</select>
+
+</div>
+
+<div class="grid3">
+
+<div class="field">
+
+<label for="length">Length</label>
+
+<input id="length" type="number" min="0.01" max="100000" step="any" required placeholder="20">
+
+</div>
+
+<div class="field">
+
+<label for="width">Width</label>
+
+<input id="width" type="number" min="0.01" max="100000" step="any" required placeholder="15">
+
+</div>
+
+<div class="field">
+
+<label for="height">Height</label>
+
+<input id="height" type="number" min="0.01" max="100000" step="any" required placeholder="10">
+
+</div>
+
+</div>
+
+<div class="field">
+
+<label for="actualWeight">Actual package weight</label>
+
+<input id="actualWeight" type="number" min="0.01" max="100000" step="any" required placeholder="8">
+
+</div>
+
+<div class="field">
+
+<label for="dimDivisor">Dimensional divisor</label>
+
+<input id="dimDivisor" type="number" min="1" max="1000000" step="any" value="139" required>
+
+</div>
+
+<button type="submit" class="btn primary">
+Calculate Package Weight
+</button>
+
+</form>
+
+<div id="dimensionResults" class="result hidden">
+
+<div class="grid2">
+
+<div class="metric">
+
+<strong id="volumeResult"></strong>
+
+<span>Package Volume</span>
+
+</div>
+
+<div class="metric">
+
+<strong id="dimWeightResult"></strong>
+
+<span>Dimensional Weight</span>
+
+</div>
+
+<div class="metric">
+
+<strong id="actualWeightResult"></strong>
+
+<span>Actual Weight</span>
+
+</div>
+
+<div class="metric">
+
+<strong id="billableWeightResult"></strong>
+
+<span>Estimated Billable Weight</span>
+
+</div>
+
+</div>
+
+</div>
+
+<p class="small" style="margin-top:20px">
+Default divisors are 139 for inches/pounds and 5,000 for centimeters/kilograms. Actual carrier divisors, measurement rounding and billing rules vary.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Shipping Cost Per Item</h3>
+
+<form id="costForm">
+
+<div class="field">
+
+<label for="currency">Currency</label>
+
+<select id="currency">
+
+<option value="USD">USD — US Dollar</option>
+<option value="EUR">EUR — Euro</option>
+<option value="GBP">GBP — British Pound</option>
+<option value="CAD">CAD — Canadian Dollar</option>
+<option value="AUD">AUD — Australian Dollar</option>
+<option value="JPY">JPY — Japanese Yen</option>
+<option value="INR">INR — Indian Rupee</option>
+<option value="MXN">MXN — Mexican Peso</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="baseCost">Shipping cost</label>
+
+<input id="baseCost" type="number" min="0" max="100000000" step="any" required placeholder="25.00">
+
+</div>
+
+<div class="field">
+
+<label for="packingCost">Packaging cost</label>
+
+<input id="packingCost" type="number" min="0" max="100000000" step="any" value="0">
+
+</div>
+
+<div class="field">
+
+<label for="extraCost">Insurance, duties or additional charges</label>
+
+<input id="extraCost" type="number" min="0" max="100000000" step="any" value="0">
+
+</div>
+
+<div class="field">
+
+<label for="itemCount">Number of items</label>
+
+<input id="itemCount" type="number" min="1" max="1000000" step="1" value="1" required>
+
+</div>
+
+<button type="submit" class="btn primary">
+Calculate Total Cost
+</button>
+
+</form>
+
+<div id="costResults" class="result hidden">
+
+<div class="grid2">
+
+<div class="metric">
+
+<strong id="totalCostResult"></strong>
+
+<span>Total Shipping Cost</span>
+
+</div>
+
+<div class="metric">
+
+<strong id="perItemResult"></strong>
+
+<span>Cost Per Item</span>
+
+</div>
+
+</div>
+
+</div>
+
+<p class="small" style="margin-top:20px">
+Enter your actual quoted costs. This tool does not retrieve carrier rates or convert currencies.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Package Size Converter</h3>
+
+<form id="conversionForm">
+
+<div class="field">
+
+<label for="conversionType">Conversion</label>
+
+<select id="conversionType">
+
+<option value="in-cm">Inches to centimeters</option>
+<option value="cm-in">Centimeters to inches</option>
+<option value="lb-kg">Pounds to kilograms</option>
+<option value="kg-lb">Kilograms to pounds</option>
+<option value="oz-g">Ounces to grams</option>
+<option value="g-oz">Grams to ounces</option>
+<option value="ft-m">Feet to meters</option>
+<option value="m-ft">Meters to feet</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="conversionValue">Value</label>
+
+<input id="conversionValue" type="number" min="0" max="100000000" step="any" required placeholder="10">
+
+</div>
+
+<button type="submit" class="btn primary">
+Convert Measurement
+</button>
+
+</form>
+
+<div id="conversionResults" class="result hidden">
+
+<div class="result-value" id="conversionOutput"></div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Package Length Plus Girth</h3>
+
+<p class="small">
+For rectangular packages, length plus girth is the longest dimension plus twice the other two dimensions.
+</p>
+
+<form id="girthForm">
+
+<div class="grid3">
+
+<div class="field">
+
+<label for="girthLength">Side 1</label>
+
+<input id="girthLength" type="number" min="0.01" step="any" required>
+
+</div>
+
+<div class="field">
+
+<label for="girthWidth">Side 2</label>
+
+<input id="girthWidth" type="number" min="0.01" step="any" required>
+
+</div>
+
+<div class="field">
+
+<label for="girthHeight">Side 3</label>
+
+<input id="girthHeight" type="number" min="0.01" step="any" required>
+
+</div>
+
+</div>
+
+<div class="field">
+
+<label for="girthUnit">Units</label>
+
+<select id="girthUnit">
+
+<option value="in">Inches</option>
+<option value="cm">Centimeters</option>
+
+</select>
+
+</div>
+
+<button type="submit" class="btn primary">
+Calculate Length Plus Girth
+</button>
+
+</form>
+
+<div id="girthResults" class="result hidden">
+
+<div class="result-value" id="girthOutput"></div>
+
+<p class="small">
+Compare this measurement with your carrier's current size limits.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section alt" id="international">
+
+<div class="container">
+
+<div class="image-banner"
+style="background-image:url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2600&q=90')">
+
+<div class="image-banner-content">
+
+<span class="eyebrow">Connecting the world</span>
+
+<h2>Shipping Without <span class="blue">Boundaries.</span></h2>
+
+<p style="max-width:750px">
+Explore international shipping, customs requirements, freight transportation and global logistics resources.
+</p>
+
+<a href="#internationalTools" class="btn primary">
+Explore International Shipping
+</a>
+
+</div>
+
+</div>
+
+<div class="grid3" style="margin-top:25px">
+
+<div class="photo-card">
+
+<img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1400&q=90"
+alt="International freight containers and cargo transportation"
+loading="lazy">
+
+<div class="photo-body">
+
+<h3>Ocean Freight</h3>
+
+<p>
+Explore international container shipping and maritime transportation.
+</p>
+
+<div class="actions">
+
+<a href="https://www.maersk.com/" target="_blank" rel="noopener noreferrer" class="btn secondary btn-small">Maersk</a>
+
+<a href="https://www.msc.com/" target="_blank" rel="noopener noreferrer" class="btn secondary btn-small">MSC</a>
+
+<a href="https://www.usppo.com/" target="_blank" rel="noopener noreferrer" class="btn outline btn-small">USPPO.com</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="photo-card">
+
+<img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=90"
+alt="Aircraft in flight representing international air transportation"
+loading="lazy">
+
+<div class="photo-body">
+
+<h3>Air Freight</h3>
+
+<p>
+Discover expedited international cargo and air freight resources.
+</p>
+
+<div class="actions">
+
+<a href="https://www.iata.org/" target="_blank" rel="noopener noreferrer" class="btn secondary btn-small">IATA</a>
+
+<a href="https://www.lufthansa-cargo.com/" target="_blank" rel="noopener noreferrer" class="btn secondary btn-small">Lufthansa Cargo</a>
+
+<a href="https://www.emiratesskycargo.com/" target="_blank" rel="noopener noreferrer" class="btn outline btn-small">Emirates SkyCargo</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="photo-card">
+
+<img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=1400&q=90"
+alt="Warehouse and distribution logistics"
+loading="lazy">
+
+<div class="photo-body">
+
+<h3>Global Distribution</h3>
+
+<p>
+Explore warehousing, freight forwarding and international distribution services.
+</p>
+
+<div class="actions">
+
+<a href="https://www.dhl.com/" target="_blank" rel="noopener noreferrer" class="btn secondary btn-small">DHL</a>
+
+<a href="https://www.kuehne-nagel.com/" target="_blank" rel="noopener noreferrer" class="btn secondary btn-small">Kuehne+Nagel</a>
+
+<a href="https://www.dsv.com/" target="_blank" rel="noopener noreferrer" class="btn outline btn-small">DSV</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="internationalTools" class="grid2" style="margin-top:25px">
+
+<div class="card">
+
+<h3>International Shipping Research</h3>
+
+<form id="internationalForm">
+
+<div class="field">
+
+<label for="originCountry">Origin country</label>
+
+<input id="originCountry" maxlength="100" required placeholder="United States">
+
+</div>
+
+<div class="field">
+
+<label for="destinationCountry">Destination country</label>
+
+<input id="destinationCountry" maxlength="100" required placeholder="United Kingdom">
+
+</div>
+
+<div class="field">
+
+<label for="internationalTopic">Research topic</label>
+
+<select id="internationalTopic">
+
+<option>Customs requirements</option>
+<option>Import duties and taxes</option>
+<option>International parcel shipping</option>
+<option>Prohibited and restricted goods</option>
+<option>Commercial invoice requirements</option>
+<option>Freight forwarding services</option>
+<option>International postal services</option>
+
+</select>
+
+</div>
+
+<button type="submit" class="btn primary">
+Explore Requirements
+</button>
+
+</form>
+
+<div id="internationalResults" class="result hidden">
+
+<a id="internationalSearch" class="btn primary" target="_blank" rel="noopener noreferrer">
+View Research Results
+</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Official Customs & Trade Resources</h3>
+
+<div id="customsGrid"></div>
+
+<p class="small" style="margin-top:20px">
+Customs regulations, taxes, duties and prohibited goods vary by country and shipment. Confirm requirements with the appropriate government authority and carrier.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="packaging">
+
+<div class="container">
+
+<div class="heading">
+
+<span class="eyebrow">Protect what you ship</span>
+
+<h2>Packaging <span class="blue">Resource Center</span></h2>
+
+<p>
+Discover shipping boxes, protective materials, mailing supplies and packaging guidance.
+</p>
+
+</div>
+
+<div class="grid3">
+
+<div class="photo-card">
+
+<img src="https://images.unsplash.com/photo-1607166452427-7e4477079cb9?auto=format&fit=crop&w=1400&q=90"
+alt="Shipping and packaging materials"
+loading="lazy">
+
+<div class="photo-body">
+
+<h3>Boxes & Shipping Supplies</h3>
+
+<p>
+Find boxes, padded envelopes, mailing tubes, shipping tape and protective materials.
+</p>
+
+<a href="https://www.uline.com/" class="btn secondary" target="_blank" rel="noopener noreferrer">
+Explore Uline
+</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Find Packaging Supplies</h3>
+
+<form id="packagingForm">
+
+<div class="field">
+
+<label for="packagingType">Supply type</label>
+
+<select id="packagingType">
+
+<option>Shipping boxes</option>
+<option>Corrugated cardboard boxes</option>
+<option>Bubble wrap</option>
+<option>Padded mailers</option>
+<option>Shipping tape</option>
+<option>Protective packaging</option>
+<option>Thermal shipping labels</option>
+<option>Eco friendly packaging</option>
+<option>Insulated shipping boxes</option>
+<option>Moving boxes</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="packagingLocation">Location — optional</label>
+
+<input id="packagingLocation" maxlength="100" placeholder="City or ZIP code">
+
+</div>
+
+<button type="submit" class="btn primary">
+Find Supplies
+</button>
+
+</form>
+
+<div id="packagingResults" class="result hidden">
+
+<div class="actions">
+
+<a id="packagingShopping" class="btn primary" target="_blank" rel="noopener noreferrer">Compare Products</a>
+
+<a id="packagingMaps" class="btn secondary" target="_blank" rel="noopener noreferrer">Local Stores</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Packaging Checklist</h3>
+
+<p class="small">
+Use this checklist before sending an ordinary parcel.
+</p>
+
+<div id="packingChecklist"></div>
+
+<div id="checklistStatus" class="status"></div>
+
+<button id="resetChecklist" class="btn secondary btn-small">
+Reset Checklist
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section alt" id="returns">
+
+<div class="container">
+
+<div class="heading">
+
+<span class="eyebrow">Make returns easier</span>
+
+<h2>Package <span class="blue">Returns Center</span></h2>
+
+<p>
+Access retailer return instructions and find appropriate drop-off locations.
+</p>
+
+</div>
+
+<div class="grid4" id="returnsGrid"></div>
+
+<div class="card" style="margin-top:25px">
+
+<h3>Find a Return Policy</h3>
+
+<form id="returnForm">
+
+<div class="grid2">
+
+<div class="field">
+
+<label for="retailerName">Retailer or marketplace</label>
+
+<input id="retailerName" maxlength="100" required placeholder="Enter retailer name">
+
+</div>
+
+<div class="field">
+
+<label for="returnTopic">What do you need?</label>
+
+<select id="returnTopic">
+
+<option>Official return policy</option>
+<option>Return shipping instructions</option>
+<option>Return label instructions</option>
+<option>Refund policy</option>
+<option>Exchange policy</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button type="submit" class="btn primary">
+Find Return Information
+</button>
+
+</form>
+
+<div id="returnResults" class="result hidden">
+
+<a id="returnSearch" class="btn primary" target="_blank" rel="noopener noreferrer">
+View Return Resources
+</a>
+
+</div>
+
+<p class="small" style="margin-top:20px">
+Return eligibility, deadlines, fees and refund policies are determined by the retailer or seller. 4PKG.com does not process returns or issue shipping labels.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="missing">
+
+<div class="container">
+
+<div class="heading">
+
+<span class="eyebrow">When delivery does not go as planned</span>
+
+<h2>Missing Package <span class="blue">Assistance</span></h2>
+
+<p>
+Find appropriate next steps when a shipment is delayed, damaged or marked delivered but cannot be located.
+</p>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>Package Problem Finder</h3>
+
+<form id="missingForm">
+
+<div class="field">
+
+<label for="missingCarrier">Shipping carrier</label>
+
+<select id="missingCarrier"></select>
+
+</div>
+
+<div class="field">
+
+<label for="missingIssue">What happened?</label>
+
+<select id="missingIssue">
+
+<option value="delivered">Marked delivered but not received</option>
+<option value="delayed">Package delayed</option>
+<option value="damaged">Package damaged</option>
+<option value="lost">Package appears lost</option>
+<option value="address">Incorrect delivery address</option>
+<option value="stolen">Possible package theft</option>
+
+</select>
+
+</div>
+
+<button type="submit" class="btn primary">
+Find Assistance
+</button>
+
+</form>
+
+<div id="missingResults" class="result hidden">
+
+<h3>Suggested Next Steps</h3>
+
+<div id="missingAdvice"></div>
+
+<div class="actions">
+
+<a id="missingOfficial" class="btn primary" target="_blank" rel="noopener noreferrer">
+Carrier Website
+</a>
+
+<a id="missingSearch" class="btn secondary" target="_blank" rel="noopener noreferrer">
+Find Claim Instructions
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Protect Yourself From Delivery Scams</h3>
+
+<p>
+Fraudulent delivery messages may impersonate shipping companies and request payment, passwords or personal information.
+</p>
+
+<details>
+
+<summary>Unexpected delivery text messages</summary>
+
+<p>
+Avoid clicking unfamiliar links. Open the carrier's official website independently and enter your tracking number there.
+</p>
+
+</details>
+
+<details>
+
+<summary>Requests for small redelivery payments</summary>
+
+<p>
+Unexpected payment requests may be phishing attempts. Verify any charge directly through the official carrier.
+</p>
+
+</details>
+
+<details>
+
+<summary>Suspicious tracking websites</summary>
+
+<p>
+Check the website address carefully. Never provide passwords, banking details or verification codes to an unfamiliar tracking website.
+</p>
+
+</details>
+
+<details>
+
+<summary>What if I already entered payment information?</summary>
+
+<p>
+Contact your financial institution promptly, monitor your accounts and change any compromised passwords.
+</p>
+
+</details>
+
+<div class="actions">
+
+<a href="https://reportfraud.ftc.gov/" class="btn secondary btn-small" target="_blank" rel="noopener noreferrer">
+FTC Fraud Reporting
+</a>
+
+<a href="https://www.uspis.gov/" class="btn secondary btn-small" target="_blank" rel="noopener noreferrer">
+US Postal Inspection Service
+</a>
+
+<a href="https://www.ic3.gov/" class="btn secondary btn-small" target="_blank" rel="noopener noreferrer">
+FBI Internet Crime Center
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section alt" id="directory">
+
+<div class="container">
+
+<div class="heading">
+
+<span class="eyebrow">Connecting customers and carriers</span>
+
+<h2>Worldwide <span class="blue">Carrier Directory</span></h2>
+
+<p>
+Discover postal services, parcel carriers, couriers, freight companies and logistics resources around the world.
+</p>
+
+</div>
+
+<div class="card">
+
+<label for="directorySearch">Search carriers by name, country or service</label>
+
+<input id="directorySearch" maxlength="150" placeholder="FedEx, Japan, Europe, freight, courier...">
+
+<div id="directoryFilters" class="filterbar"></div>
+
+<div id="directoryStatus" class="status" role="status"></div>
+
+<div id="directoryGrid" class="grid4"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="business">
+
+<div class="container">
+
+<div class="heading">
+
+<span class="eyebrow">Built for business</span>
+
+<h2>Business <span class="blue">Shipping Center</span></h2>
+
+<p>
+Discover shipping software, e-commerce fulfillment, inventory management and logistics resources.
+</p>
+
+</div>
+
+<div id="businessGrid" class="grid3"></div>
+
+<div class="card" style="margin-top:25px">
+
+<h3>Find Business Logistics Services</h3>
+
+<form id="businessForm">
+
+<div class="grid2">
+
+<div class="field">
+
+<label for="businessService">Service</label>
+
+<select id="businessService">
+
+<option>Ecommerce fulfillment services</option>
+<option>Third party logistics providers</option>
+<option>Freight forwarding companies</option>
+<option>Warehouse storage services</option>
+<option>Same day delivery companies</option>
+<option>Business shipping software</option>
+<option>Inventory management software</option>
+<option>International distribution services</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="businessLocation">City or country</label>
+
+<input id="businessLocation" maxlength="100" required placeholder="Enter location">
+
+</div>
+
+</div>
+
+<button type="submit" class="btn primary">
+Find Business Services
+</button>
+
+</form>
+
+<div id="businessResults" class="result hidden">
+
+<div class="actions">
+
+<a id="businessSearch" class="btn primary" target="_blank" rel="noopener noreferrer">Explore Providers</a>
+
+<a id="businessMaps" class="btn secondary" target="_blank" rel="noopener noreferrer">Local Providers</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section alt" id="news">
+
+<div class="container">
+
+<div class="heading">
+
+<span class="eyebrow">The world of transportation</span>
+
+<h2>Shipping & <span class="blue">Logistics News</span></h2>
+
+<p>
+Explore recent developments in shipping, parcel delivery, transportation technology, e-commerce and international freight.
+</p>
+
+</div>
+
+<div id="newsFilters" class="filterbar">
+
+<button class="filter active" data-topic="shipping logistics parcel delivery">All News</button>
+
+<button class="filter" data-topic="package delivery UPS FedEx USPS DHL">Package Delivery</button>
+
+<button class="filter" data-topic="international ocean freight shipping">Ocean Freight</button>
+
+<button class="filter" data-topic="air cargo freight logistics">Air Freight</button>
+
+<button class="filter" data-topic="logistics technology automation robotics">Technology</button>
+
+<button class="filter" data-topic="ecommerce fulfillment shipping">E-Commerce</button>
+
+<button class="filter" data-topic="postal service international mail">Postal Services</button>
+
+</div>
+
+<div class="actions" style="margin-bottom:20px">
+
+<button id="refreshNews" class="btn secondary btn-small">
+Refresh Headlines
+</button>
+
+<span id="newsStatus" class="status" role="status">
+Retrieving headlines...
+</span>
+
+</div>
+
+<div id="newsGrid" class="grid4"></div>
+
+<a id="moreNews"
+href="https://news.google.com/search?q=shipping%20logistics"
+target="_blank"
+rel="noopener noreferrer"
+class="btn primary"
+style="margin-top:25px">
+More Shipping News →
+</a>
+
+<p class="small" style="margin-top:20px">
+Headlines refresh approximately every 15 minutes while this page is open. External feed availability varies. Reporting belongs to the respective publishers.
+</p>
+
+</div>
+
+</section>
+
+<section class="section" id="partners">
+
+<div class="container">
+
+<div class="callout">
+
+<div class="grid2">
+
+<div>
+
+<span class="eyebrow">Global business opportunities</span>
+
+<h2>Grow With <span class="blue">4PKG.com</span></h2>
+
+<p>
+We welcome inquiries from shipping companies, logistics providers, courier services, packaging suppliers, technology companies and potential strategic partners.
+</p>
+
+<div class="actions">
+
+<a href="mailto:ALL4aim@hotmail.com?subject=4PKG.com%20Partnership%20Inquiry" class="btn primary">
+Become a Partner
+</a>
+
+<a href="mailto:ALL4aim@hotmail.com?subject=4PKG.com%20Advertising%20Inquiry" class="btn outline">
+Advertise With Us
+</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Submit Your Shipping Business</h3>
+
+<form id="listingForm">
+
+<div class="field">
+
+<label for="listingName">Company name</label>
+
+<input id="listingName" maxlength="150" required>
+
+</div>
+
+<div class="field">
+
+<label for="listingType">Business category</label>
+
+<select id="listingType">
+
+<option>Package Shipping Carrier</option>
+<option>Local Courier</option>
+<option>Freight Forwarder</option>
+<option>Packaging Supplier</option>
+<option>Logistics Technology</option>
+<option>Warehouse and Fulfillment</option>
+<option>Shipping Center</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="listingWebsite">Official website</label>
+
+<input id="listingWebsite" type="url" required placeholder="https://example.com">
+
+</div>
+
+<div class="field">
+
+<label for="listingLocation">City and country</label>
+
+<input id="listingLocation" maxlength="150" required>
+
+</div>
+
+<div class="field">
+
+<label for="listingDescription">Business description</label>
+
+<textarea id="listingDescription" maxlength="1500" required></textarea>
+
+</div>
+
+<button type="submit" class="btn primary">
+Prepare Submission Email
+</button>
+
+</form>
+
+<p class="small" style="margin-top:15px">
+Submissions open your email application and are subject to review. Listings are not automatically published.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section alt" id="network">
+
+<div class="container">
+
+<div class="heading">
+
+<span class="eyebrow">More tools. More possibilities.</span>
+
+<h2>Our <span class="blue">Transportation Network</span></h2>
+
+</div>
+
+<div class="grid4">
+
+<a href="https://www.arrivetime.com/" class="network" target="_blank" rel="noopener noreferrer">
+
+<strong>ArriveTime.com</strong>
+
+<span>Arrival and location resources.</span>
+
+</a>
+
+<a href="https://www.4eta.com/" class="network" target="_blank" rel="noopener noreferrer">
+
+<strong>4ETA.com</strong>
+
+<span>Estimated arrival time tools.</span>
+
+</a>
+
+<a href="https://www.gps0.com/" class="network" target="_blank" rel="noopener noreferrer">
+
+<strong>GPS0.com</strong>
+
+<span>GPS, location and navigation resources.</span>
+
+</a>
+
+<a href="https://www.gaslocate.com/" class="network" target="_blank" rel="noopener noreferrer">
+
+<strong>GasLocate.com</strong>
+
+<span>Fuel resources for drivers.</span>
+
+</a>
+
+<a href="https://www.usppo.com/" class="network" target="_blank" rel="noopener noreferrer">
+
+<strong>USPPO.com</strong>
+
+<span>Maritime transportation resources.</span>
+
+</a>
+
+<a href="https://www.4o5.com/" class="network" target="_blank" rel="noopener noreferrer">
+
+<strong>4O5.com</strong>
+
+<span>Southern California transportation resources.</span>
+
+</a>
+
+<a href="https://www.parklv.com/" class="network" target="_blank" rel="noopener noreferrer">
+
+<strong>ParkLV.com</strong>
+
+<span>Las Vegas parking resources.</span>
+
+</a>
+
+<a href="https://www.aplaceforbusiness.com/" class="network" target="_blank" rel="noopener noreferrer">
+
+<strong>AplaceForBusiness.com</strong>
+
+<span>Discover online business opportunities.</span>
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container center">
+
+<span class="eyebrow">The global shipping resource center</span>
+
+<h2>
+Every Package. Every Carrier.
+<span class="blue">One Destination.</span>
+</h2>
+
+<p>
+Track. Ship. Compare. Deliver.
+</p>
+
+<div class="actions" style="justify-content:center">
+
+<a href="#tracking" class="btn primary">
+Track Your Next Package
+</a>
+
+<button id="shareSiteBottom" class="btn outline">
+Share 4PKG.com
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+
+<a href="#" class="logo">
+<span><span class="blue">4</span>PKG<small>.COM</small></span>
+</a>
+
+<p style="margin-top:15px">
+Every Package. Every Carrier. One Destination.
+</p>
+
+<p class="small">
+An independent global resource for package tracking, shipping, delivery and logistics information.
+</p>
+
+<button id="shareSite" class="btn secondary btn-small">
+Share 4PKG.com
+</button>
+
+</div>
+
+<div>
+
+<h4>Package Services</h4>
+
+<a href="#tracking">Track a Package</a>
+<a href="#packages">My Packages</a>
+<a href="#shipping">Compare Shipping</a>
+<a href="#locator">Shipping Locations</a>
+<a href="#returns">Package Returns</a>
+<a href="#missing">Missing Packages</a>
+
+</div>
+
+<div>
+
+<h4>Shipping Resources</h4>
+
+<a href="#calculators">Shipping Calculators</a>
+<a href="#international">International Shipping</a>
+<a href="#packaging">Packaging Supplies</a>
+<a href="#directory">Carrier Directory</a>
+<a href="#business">Business Shipping</a>
+<a href="#news">Logistics News</a>
+
+</div>
+
+<div>
+
+<h4>4PKG.com</h4>
+
+<a href="#partners">Partnerships</a>
+<a href="#partners">Advertise</a>
+<a href="#network">Website Network</a>
+<a href="mailto:ALL4aim@hotmail.com">Contact Us</a>
+<a href="#legal">Privacy & Legal</a>
+
+</div>
+
+</div>
+
+<div class="footer-bottom" id="legal">
+
+<details>
+
+<summary>Independent Shipping Resource Disclaimer</summary>
+
+<p>
+4PKG.com is an independent informational website. We are not a postal service, shipping carrier, freight forwarder, customs broker, insurance provider or delivery company. We do not accept, transport, store or deliver packages.
+</p>
+
+</details>
+
+<details>
+
+<summary>Tracking Information</summary>
+
+<p>
+Tracking number format suggestions are not confirmed carrier identifications. 4PKG.com does not independently retrieve or verify live shipment events, package locations, delivery commitments or delivery estimates. Official carrier websites provide tracking information under their own terms.
+</p>
+
+</details>
+
+<details>
+
+<summary>Shipping Rates and Calculators</summary>
+
+<p>
+Calculators provide mathematical estimates based on user-entered information. They do not constitute carrier quotations. Actual charges depend on carrier rules, package measurements, service options, surcharges, taxes, duties and other factors. Verify all charges directly with the provider.
+</p>
+
+</details>
+
+<details>
+
+<summary>Privacy and Local Storage</summary>
+
+<p>
+No account is required. Saved tracking numbers, package nicknames, favorites and cached headlines may be stored locally in your browser. Local storage is not encrypted and may be accessible to other users of the same browser profile.
+</p>
+
+<p>
+Tracking numbers are transmitted to external services when you open their tracking links. Location information is optional and may be included in external map searches. External fonts, photographs, news feeds and linked services may receive standard browser request information. Hosting providers may maintain technical access logs.
+</p>
+
+<button id="clearLocalData" class="btn secondary btn-small" style="margin-top:15px">
+Clear 4PKG Local Data
+</button>
+
+</details>
+
+<details>
+
+<summary>International Shipping and Customs</summary>
+
+<p>
+International shipping information is general educational material, not customs, tax or legal advice. Verify applicable import and export laws, prohibited items, duties, taxes, documentation and carrier restrictions with official authorities.
+</p>
+
+</details>
+
+<details>
+
+<summary>Trademarks and Affiliations</summary>
+
+<p>
+Third-party company names and trademarks belong to their respective owners. Their inclusion is for identification and informational purposes and does not imply sponsorship, endorsement, partnership or affiliation with 4PKG.com.
+</p>
+
+</details>
+
+<details>
+
+<summary>Advertising and Commercial Relationships</summary>
+
+<p>
+4PKG.com may offer advertising and commercial partnership opportunities. Future paid placements and affiliate relationships should be clearly disclosed. Directory inclusion does not constitute an endorsement or guarantee of service quality.
+</p>
+
+</details>
+
+<details>
+
+<summary>Copyright and External Content</summary>
+
+<p>
+Third-party photographs, articles, trademarks and other content remain the property of their respective rights holders. News headlines link to their original publishers or news aggregation services. External photography is hosted through Unsplash image URLs.
+</p>
+
+</details>
+
+<details>
+
+<summary>Website Availability and Terms</summary>
+
+<p>
+4PKG.com is provided as an informational convenience without guarantees of uninterrupted availability, accuracy or suitability for a particular purpose. External websites, tracking links, photographs, news feeds and carrier services may change or become unavailable. Verify important information independently.
+</p>
+
+</details>
+
+<p style="margin-top:25px">
+© <span id="year"></span> 4PKG.com. All rights reserved.
+</p>
+
+<p>
+Independent. Worldwide. Free Access. No Registration.
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+<button id="backTop" class="backtop" aria-label="Back to top">
+↑
+</button>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const SITE="https://4pkg.com/";
+
+const storage={
+
+get(key,fallback){
+
+try{
+
+const value=localStorage.getItem("4pkg_"+key);
+
+return value===null?fallback:JSON.parse(value);
+
+}catch(error){
+
+return fallback;
+
+}
+
+},
+
+set(key,value){
+
+try{
+
+localStorage.setItem("4pkg_"+key,JSON.stringify(value));
+
+return true;
+
+}catch(error){
+
+return false;
+
+}
+
+},
+
+remove(key){
+
+try{
+
+localStorage.removeItem("4pkg_"+key);
+
+}catch(error){}
+
+}
+
+};
+
+function escapeHTML(value){
+
+return String(value??"").replace(/[&<>"']/g,c=>({
+
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+
+}[c]));
+
+}
+
+function safeURL(value){
+
+try{
+
+const url=new URL(value);
+
+return ["https:","http:"].includes(url.protocol)?url.href:null;
+
+}catch(error){
+
+return null;
+
+}
+
+}
+
+function linkHTML(url,label,style="secondary"){
+
+const safe=safeURL(url);
+
+if(!safe)return "";
+
+return '<a href="'+escapeHTML(safe)+'" class="btn '+style+' btn-small" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+'</a>';
+
+}
+
+let toastTimeout;
+
+function toast(message){
+
+$("toast").textContent=message;
+
+$("toast").classList.remove("hidden");
+
+clearTimeout(toastTimeout);
+
+toastTimeout=setTimeout(()=>{
+
+$("toast").classList.add("hidden");
+
+},3500);
+
+}
+
+async function copyText(text){
+
+try{
+
+await navigator.clipboard.writeText(text);
+
+toast("Copied successfully.");
+
+}catch(error){
+
+const field=document.createElement("textarea");
+
+field.value=text;
+
+field.style.position="fixed";
+
+field.style.opacity="0";
+
+document.body.appendChild(field);
+
+field.select();
+
+let copied=false;
+
+try{
+
+copied=document.execCommand("copy");
+
+}catch(error){}
+
+field.remove();
+
+toast(copied?"Copied successfully.":"Copy unavailable in this browser.");
+
+}
+
+}
+
+function downloadText(filename,text){
+
+const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+
+const url=URL.createObjectURL(blob);
+
+const link=document.createElement("a");
+
+link.href=url;
+
+link.download=filename;
+
+document.body.appendChild(link);
+
+link.click();
+
+link.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+}
+
+function formatNumber(value,decimals=2){
+
+return Number(value).toLocaleString(undefined,{
+
+maximumFractionDigits:decimals
+
+});
+
+}
+
+function formatCurrency(value,currency){
+
+return new Intl.NumberFormat(undefined,{
+
+style:"currency",
+
+currency
+
+}).format(value);
+
+}
+
+function getPosition(){
+
+return new Promise((resolve,reject)=>{
+
+if(!navigator.geolocation){
+
+reject(new Error("Location unavailable"));
+
+return;
+
+}
+
+navigator.geolocation.getCurrentPosition(
+
+position=>resolve({
+
+lat:position.coords.latitude,
+
+lon:position.coords.longitude
+
+}),
+
+reject,
+
+{
+
+enableHighAccuracy:false,
+
+timeout:12000,
+
+maximumAge:300000
+
+}
+
+);
+
+});
+
+}
+
+async function fetchJSON(url,timeout=12000){
+
+const controller=new AbortController();
+
+const timer=setTimeout(()=>controller.abort(),timeout);
+
+try{
+
+const response=await fetch(url,{
+
+signal:controller.signal
+
+});
+
+if(!response.ok)throw new Error("Service unavailable");
+
+return await response.json();
+
+}finally{
+
+clearTimeout(timer);
+
+}
+
+}
+
+$("year").textContent=new Date().getFullYear();
+
+function updateClock(){
+
+const now=new Date();
+
+$("localClock").textContent=now.toLocaleString(undefined,{
+
+weekday:"short",
+
+month:"short",
+
+day:"numeric",
+
+hour:"numeric",
+
+minute:"2-digit",
+
+second:"2-digit"
+
+});
+
+$("utcClock").textContent=now.toISOString().slice(11,19);
+
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+$("menuButton").addEventListener("click",()=>{
+
+const open=$("navigation").classList.toggle("open");
+
+$("menuButton").setAttribute("aria-expanded",String(open));
+
+});
+
+document.querySelectorAll("#navigation a").forEach(link=>{
+
+link.addEventListener("click",()=>{
+
+$("navigation").classList.remove("open");
+
+$("menuButton").setAttribute("aria-expanded","false");
+
+});
+
+});
+
+$("backTop").addEventListener("click",()=>{
+
+window.scrollTo({top:0,behavior:"smooth"});
+
+});
+
+async function shareSite(){
+
+if(navigator.share){
+
+try{
+
+await navigator.share({
+
+title:"4PKG.com",
+
+text:"Every Package. Every Carrier. One Destination.",
+
+url:SITE
+
+});
+
+return;
+
+}catch(error){
+
+if(error.name==="AbortError")return;
+
+}
+
+}
+
+copyText(SITE);
+
+}
+
+$("shareSite").addEventListener("click",shareSite);
+
+$("shareSiteBottom").addEventListener("click",shareSite);
+
+/* WORLDWIDE CARRIER DIRECTORY */
+
+const carriers=[
+
+{
+id:"usps",
+name:"USPS",
+mark:"US",
+region:"North America",
+country:"United States",
+description:"United States Postal Service mail and parcel services.",
+url:"https://www.usps.com/",
+track:"https://tools.usps.com/go/TrackConfirmAction?tLabels="
+},
+
+{
+id:"ups",
+name:"UPS",
+mark:"UPS",
+region:"Global",
+country:"United States Worldwide",
+description:"International parcel delivery, shipping and logistics.",
+url:"https://www.ups.com/",
+track:"https://www.ups.com/track?tracknum="
+},
+
+{
+id:"fedex",
+name:"FedEx",
+mark:"FX",
+region:"Global",
+country:"United States Worldwide",
+description:"Express transportation, parcel delivery and freight.",
+url:"https://www.fedex.com/",
+track:"https://www.fedex.com/fedextrack/?trknbr="
+},
+
+{
+id:"dhl",
+name:"DHL",
+mark:"DHL",
+region:"Global",
+country:"Germany Worldwide",
+description:"International express shipping and logistics.",
+url:"https://www.dhl.com/",
+track:"https://www.dhl.com/global-en/home/tracking.html?tracking-id="
+},
+
+{
+id:"amazon",
+name:"Amazon Shipping",
+mark:"AS",
+region:"Global",
+country:"United States United Kingdom",
+description:"Parcel shipping and delivery resources.",
+url:"https://shipping.amazon.com/",
+trackingPage:"https://track.amazon.com/"
+},
+
+{
+id:"royalmail",
+name:"Royal Mail",
+mark:"RM",
+region:"Europe",
+country:"United Kingdom",
+description:"United Kingdom postal and parcel delivery services.",
+url:"https://www.royalmail.com/",
+track:"https://www.royalmail.com/track-your-item#/tracking-results/"
+},
+
+{
+id:"canadapost",
+name:"Canada Post",
+mark:"CP",
+region:"North America",
+country:"Canada",
+description:"Canadian national postal and parcel services.",
+url:"https://www.canadapost-postescanada.ca/",
+track:"https://www.canadapost-postescanada.ca/track-reperage/en#/details/"
+},
+
+{
+id:"auspost",
+name:"Australia Post",
+mark:"AU",
+region:"Oceania",
+country:"Australia",
+description:"Australian postal and parcel delivery services.",
+url:"https://auspost.com.au/",
+track:"https://auspost.com.au/mypost/track/#/details/"
+},
+
+{
+id:"nzpost",
+name:"NZ Post",
+mark:"NZ",
+region:"Oceania",
+country:"New Zealand",
+description:"New Zealand postal and courier services.",
+url:"https://www.nzpost.co.nz/",
+trackingPage:"https://www.nzpost.co.nz/tools/tracking"
+},
+
+{
+id:"japanpost",
+name:"Japan Post",
+mark:"JP",
+region:"Asia",
+country:"Japan",
+description:"Japanese postal and international mail services.",
+url:"https://www.post.japanpost.jp/index_en.html",
+trackingPage:"https://trackings.post.japanpost.jp/services/srv/search/input?locale=en"
+},
+
+{
+id:"chinapost",
+name:"China Post",
+mark:"CN",
+region:"Asia",
+country:"China",
+description:"Chinese national postal services.",
+url:"https://english.chinapost.com.cn/"
+},
+
+{
+id:"hongkongpost",
+name:"Hongkong Post",
+mark:"HK",
+region:"Asia",
+country:"Hong Kong",
+description:"Postal and parcel services in Hong Kong.",
+url:"https://www.hongkongpost.hk/",
+trackingPage:"https://www.hongkongpost.hk/en/mail_tracking/index.html"
+},
+
+{
+id:"indiapost",
+name:"India Post",
+mark:"IN",
+region:"Asia",
+country:"India",
+description:"Indian postal and Speed Post services.",
+url:"https://www.indiapost.gov.in/"
+},
+
+{
+id:"singpost",
+name:"Singapore Post",
+mark:"SG",
+region:"Asia",
+country:"Singapore",
+description:"Singapore postal and international logistics.",
+url:"https://www.singpost.com/",
+trackingPage:"https://www.singpost.com/track-items"
+},
+
+{
+id:"koreapost",
+name:"Korea Post",
+mark:"KR",
+region:"Asia",
+country:"South Korea",
+description:"South Korean postal and international mail services.",
+url:"https://www.koreapost.go.kr/"
+},
+
+{
+id:"posmalaysia",
+name:"Pos Malaysia",
+mark:"MY",
+region:"Asia",
+country:"Malaysia",
+description:"Malaysian postal and parcel delivery services.",
+url:"https://www.pos.com.my/"
+},
+
+{
+id:"thailandpost",
+name:"Thailand Post",
+mark:"TH",
+region:"Asia",
+country:"Thailand",
+description:"Thai postal and international parcel services.",
+url:"https://www.thailandpost.co.th/"
+},
+
+{
+id:"vnpost",
+name:"Vietnam Post",
+mark:"VN",
+region:"Asia",
+country:"Vietnam",
+description:"Vietnamese postal and logistics services.",
+url:"https://vnpost.vn/"
+},
+
+{
+id:"deutschepost",
+name:"Deutsche Post",
+mark:"DE",
+region:"Europe",
+country:"Germany",
+description:"German postal and mail services.",
+url:"https://www.deutschepost.de/"
+},
+
+{
+id:"laposte",
+name:"La Poste",
+mark:"FR",
+region:"Europe",
+country:"France",
+description:"French postal and parcel delivery services.",
+url:"https://www.laposte.fr/",
+trackingPage:"https://www.laposte.fr/outils/suivre-vos-envois"
+},
+
+{
+id:"posteitaliane",
+name:"Poste Italiane",
+mark:"IT",
+region:"Europe",
+country:"Italy",
+description:"Italian postal and parcel delivery services.",
+url:"https://www.poste.it/"
+},
+
+{
+id:"correos",
+name:"Correos",
+mark:"ES",
+region:"Europe",
+country:"Spain",
+description:"Spanish postal and parcel delivery services.",
+url:"https://www.correos.es/"
+},
+
+{
+id:"postnl",
+name:"PostNL",
+mark:"NL",
+region:"Europe",
+country:"Netherlands",
+description:"Dutch postal and parcel delivery services.",
+url:"https://www.postnl.nl/"
+},
+
+{
+id:"bpost",
+name:"bpost",
+mark:"BE",
+region:"Europe",
+country:"Belgium",
+description:"Belgian postal and parcel services.",
+url:"https://www.bpost.be/"
+},
+
+{
+id:"swisspost",
+name:"Swiss Post",
+mark:"CH",
+region:"Europe",
+country:"Switzerland",
+description:"Swiss national postal services.",
+url:"https://www.post.ch/"
+},
+
+{
+id:"austriapost",
+name:"Austrian Post",
+mark:"AT",
+region:"Europe",
+country:"Austria",
+description:"Austrian postal and parcel services.",
+url:"https://www.post.at/"
+},
+
+{
+id:"postnord",
+name:"PostNord",
+mark:"PN",
+region:"Europe",
+country:"Sweden Denmark Nordic Countries",
+description:"Nordic postal and logistics services.",
+url:"https://www.postnord.com/"
+},
+
+{
+id:"posti",
+name:"Posti",
+mark:"FI",
+region:"Europe",
+country:"Finland",
+description:"Finnish postal and logistics services.",
+url:"https://www.posti.fi/"
+},
+
+{
+id:"ctt",
+name:"CTT",
+mark:"PT",
+region:"Europe",
+country:"Portugal",
+description:"Portuguese postal and parcel delivery services.",
+url:"https://www.ctt.pt/"
+},
+
+{
+id:"pocztapolska",
+name:"Poczta Polska",
+mark:"PL",
+region:"Europe",
+country:"Poland",
+description:"Polish national postal services.",
+url:"https://www.poczta-polska.pl/"
+},
+
+{
+id:"dpd",
+name:"DPD",
+mark:"DPD",
+region:"Global",
+country:"Europe Worldwide",
+description:"Parcel delivery and international shipping network.",
+url:"https://www.dpd.com/"
+},
+
+{
+id:"gls",
+name:"GLS",
+mark:"GLS",
+region:"Global",
+country:"Europe North America",
+description:"Parcel delivery and logistics network.",
+url:"https://gls-group.com/"
+},
+
+{
+id:"evri",
+name:"Evri",
+mark:"EV",
+region:"Europe",
+country:"United Kingdom",
+description:"United Kingdom parcel delivery services.",
+url:"https://www.evri.com/",
+trackingPage:"https://www.evri.com/track-a-parcel"
+},
+
+{
+id:"yodel",
+name:"Yodel",
+mark:"YD",
+region:"Europe",
+country:"United Kingdom",
+description:"United Kingdom parcel delivery services.",
+url:"https://www.yodel.co.uk/"
+},
+
+{
+id:"parcelforce",
+name:"Parcelforce Worldwide",
+mark:"PF",
+region:"Europe",
+country:"United Kingdom",
+description:"Domestic and international parcel services.",
+url:"https://www.parcelforce.com/",
+trackingPage:"https://www.parcelforce.com/track-trace"
+},
+
+{
+id:"ontrac",
+name:"OnTrac",
+mark:"OT",
+region:"North America",
+country:"United States",
+description:"Regional and e-commerce parcel delivery.",
+url:"https://www.ontrac.com/",
+trackingPage:"https://www.ontrac.com/tracking/"
+},
+
+{
+id:"purolator",
+name:"Purolator",
+mark:"PU",
+region:"North America",
+country:"Canada",
+description:"Canadian courier and freight transportation.",
+url:"https://www.purolator.com/"
+},
+
+{
+id:"canpar",
+name:"Canpar Express",
+mark:"CE",
+region:"North America",
+country:"Canada",
+description:"Canadian parcel and courier services.",
+url:"https://www.canpar.com/"
+},
+
+{
+id:"estafeta",
+name:"Estafeta",
+mark:"MX",
+region:"North America",
+country:"Mexico",
+description:"Mexican parcel delivery and logistics.",
+url:"https://www.estafeta.com/"
+},
+
+{
+id:"correosmexico",
+name:"Correos de México",
+mark:"MX",
+region:"North America",
+country:"Mexico",
+description:"Mexican national postal service.",
+url:"https://www.correosdemexico.gob.mx/"
+},
+
+{
+id:"correios",
+name:"Correios",
+mark:"BR",
+region:"South America",
+country:"Brazil",
+description:"Brazilian postal and parcel delivery services.",
+url:"https://www.correios.com.br/"
+},
+
+{
+id:"correoargentino",
+name:"Correo Argentino",
+mark:"AR",
+region:"South America",
+country:"Argentina",
+description:"Argentine postal and parcel services.",
+url:"https://www.correoargentino.com.ar/"
+},
+
+{
+id:"correoschile",
+name:"CorreosChile",
+mark:"CL",
+region:"South America",
+country:"Chile",
+description:"Chilean postal and parcel services.",
+url:"https://www.correos.cl/"
+},
+
+{
+id:"servientrega",
+name:"Servientrega",
+mark:"SV",
+region:"South America",
+country:"Colombia",
+description:"Parcel delivery and logistics services.",
+url:"https://www.servientrega.com/"
+},
+
+{
+id:"aramex",
+name:"Aramex",
+mark:"AX",
+region:"Global",
+country:"United Arab Emirates Middle East Worldwide",
+description:"International express delivery and logistics.",
+url:"https://www.aramex.com/"
+},
+
+{
+id:"emiratespost",
+name:"Emirates Post",
+mark:"AE",
+region:"Middle East",
+country:"United Arab Emirates",
+description:"Postal and parcel delivery services.",
+url:"https://www.emiratespost.ae/"
+},
+
+{
+id:"spl",
+name:"Saudi Post SPL",
+mark:"SA",
+region:"Middle East",
+country:"Saudi Arabia",
+description:"Saudi postal and logistics services.",
+url:"https://splonline.com.sa/"
+},
+
+{
+id:"israelpost",
+name:"Israel Post",
+mark:"IL",
+region:"Middle East",
+country:"Israel",
+description:"Israeli postal and parcel services.",
+url:"https://israelpost.co.il/"
+},
+
+{
+id:"egyptpost",
+name:"Egypt Post",
+mark:"EG",
+region:"Africa",
+country:"Egypt",
+description:"Egyptian postal and parcel services.",
+url:"https://www.egyptpost.org/"
+},
+
+{
+id:"sapost",
+name:"South African Post Office",
+mark:"ZA",
+region:"Africa",
+country:"South Africa",
+description:"South African national postal services.",
+url:"https://www.postoffice.co.za/"
+},
+
+{
+id:"postakenya",
+name:"Postal Corporation of Kenya",
+mark:"KE",
+region:"Africa",
+country:"Kenya",
+description:"Kenyan postal and parcel services.",
+url:"https://posta.co.ke/"
+},
+
+{
+id:"sfexpress",
+name:"SF Express",
+mark:"SF",
+region:"Asia",
+country:"China Hong Kong Worldwide",
+description:"Express parcel delivery and logistics.",
+url:"https://www.sf-express.com/"
+},
+
+{
+id:"jtexpress",
+name:"J&T Express",
+mark:"JT",
+region:"Asia",
+country:"Southeast Asia Worldwide",
+description:"International parcel delivery network.",
+url:"https://www.jtexpress.com/"
+},
+
+{
+id:"ninjavan",
+name:"Ninja Van",
+mark:"NV",
+region:"Asia",
+country:"Singapore Southeast Asia",
+description:"E-commerce and last-mile parcel delivery.",
+url:"https://www.ninjavan.co/"
+},
+
+{
+id:"bluedart",
+name:"Blue Dart",
+mark:"BD",
+region:"Asia",
+country:"India",
+description:"Express parcel delivery and logistics.",
+url:"https://www.bluedart.com/"
+},
+
+{
+id:"delhivery",
+name:"Delhivery",
+mark:"DV",
+region:"Asia",
+country:"India",
+description:"Parcel delivery and supply chain services.",
+url:"https://www.delhivery.com/"
+},
+
+{
+id:"yamato",
+name:"Yamato Transport",
+mark:"YT",
+region:"Asia",
+country:"Japan",
+description:"Japanese parcel delivery and logistics.",
+url:"https://www.kuronekoyamato.co.jp/ytc/en/"
+},
+
+{
+id:"sagawa",
+name:"Sagawa Express",
+mark:"SE",
+region:"Asia",
+country:"Japan",
+description:"Japanese courier and transportation services.",
+url:"https://www.sagawa-exp.co.jp/english/"
+},
+
+{
+id:"cainiao",
+name:"Cainiao",
+mark:"CA",
+region:"Global",
+country:"China Worldwide",
+description:"International e-commerce logistics.",
+url:"https://www.cainiao.com/",
+trackingPage:"https://global.cainiao.com/"
+},
+
+{
+id:"yunexpress",
+name:"YunExpress",
+mark:"YE",
+region:"Global",
+country:"China Worldwide",
+description:"Cross-border e-commerce parcel logistics.",
+url:"https://www.yunexpress.com/"
+},
+
+{
+id:"maersk",
+name:"Maersk",
+mark:"MK",
+region:"Freight",
+country:"Denmark Worldwide",
+description:"Ocean freight and integrated logistics.",
+url:"https://www.maersk.com/",
+trackingPage:"https://www.maersk.com/tracking/"
+},
+
+{
+id:"msc",
+name:"MSC",
+mark:"MSC",
+region:"Freight",
+country:"Switzerland Worldwide",
+description:"International container shipping.",
+url:"https://www.msc.com/"
+},
+
+{
+id:"cma",
+name:"CMA CGM",
+mark:"CMA",
+region:"Freight",
+country:"France Worldwide",
+description:"International shipping and logistics.",
+url:"https://www.cma-cgm.com/"
+},
+
+{
+id:"hapag",
+name:"Hapag-Lloyd",
+mark:"HL",
+region:"Freight",
+country:"Germany Worldwide",
+description:"International container shipping services.",
+url:"https://www.hapag-lloyd.com/"
+},
+
+{
+id:"evergreen",
+name:"Evergreen Marine",
+mark:"EM",
+region:"Freight",
+country:"Taiwan Worldwide",
+description:"International ocean container transportation.",
+url:"https://www.evergreen-marine.com/"
+},
+
+{
+id:"one",
+name:"Ocean Network Express",
+mark:"ONE",
+region:"Freight",
+country:"Singapore Japan Worldwide",
+description:"Global container shipping network.",
+url:"https://www.one-line.com/"
+},
+
+{
+id:"dsv",
+name:"DSV",
+mark:"DSV",
+region:"Freight",
+country:"Denmark Worldwide",
+description:"Freight forwarding and logistics.",
+url:"https://www.dsv.com/"
+},
+
+{
+id:"kuehne",
+name:"Kuehne+Nagel",
+mark:"KN",
+region:"Freight",
+country:"Switzerland Worldwide",
+description:"International freight and supply chain logistics.",
+url:"https://www.kuehne-nagel.com/"
+}
+
+];
+
+const carrierMap=new Map(carriers.map(carrier=>[carrier.id,carrier]));
+
+function carrierTrackingURL(carrier,number){
+
+if(carrier.track){
+
+return carrier.track+encodeURIComponent(number);
+
+}
+
+return carrier.trackingPage||carrier.url;
+
+}
+
+const sortedCarriers=carriers.slice().sort((a,b)=>a.name.localeCompare(b.name));
+
+const carrierOptions=sortedCarriers.map(carrier=>
+
+'<option value="'+escapeHTML(carrier.id)+'">'+escapeHTML(carrier.name)+'</option>'
+
+).join("");
+
+$("trackingCarrier").innerHTML=
+
+'<option value="auto">Suggest Possible Carriers</option>'+carrierOptions;
+
+$("missingCarrier").innerHTML=carrierOptions;
+
+$("missingCarrier").value="usps";
+
+/* TRACKING NUMBER IDENTIFICATION */
+
+function normalizeTracking(value){
+
+return String(value).trim().toUpperCase().replace(/[\s-]+/g,"");
+
+}
+
+function validTracking(number){
+
+return /^[A-Z0-9]{5,100}$/.test(number);
+
+}
+
+function suggestCarriers(number){
+
+const suggestions=[];
+
+function add(id,reason){
+
+if(!suggestions.some(item=>item.id===id)){
+
+suggestions.push({id,reason});
+
+}
+
+}
+
+if(/^1Z[A-Z0-9]{16}$/.test(number)){
+
+add("ups","Matches a common UPS tracking format.");
+
+}
+
+if(/^TBA[A-Z0-9]+$/.test(number)){
+
+add("amazon","Matches a common Amazon delivery reference format.");
+
+}
+
+if(/^9[0-9]{19,21}$/.test(number)){
+
+add("usps","Resembles a common USPS numeric tracking format.");
+
+}
+
+if(/^[0-9]{12}$/.test(number)){
+
+add("fedex","Twelve-digit numbers are used by some FedEx services.");
+
+add("ups","Some UPS references may also be numeric.");
+
+}
+
+if(/^[0-9]{15}$/.test(number)){
+
+add("fedex","Fifteen-digit numbers are used by some FedEx services.");
+
+}
+
+if(/^[0-9]{10}$/.test(number)){
+
+add("dhl","Ten-digit numbers are used by DHL Express and other carriers.");
+
+add("aramex","Some Aramex references may use similar numeric formats.");
+
+}
+
+if(/^[0-9]{16}$/.test(number)){
+
+add("canadapost","Sixteen-digit numbers are used by some Canada Post services.");
+
+}
+
+if(/^[0-9]{20,22}$/.test(number)){
+
+add("usps","This length resembles some USPS tracking formats.");
+
+add("fedex","Some FedEx services use long numeric references.");
+
+}
+
+if(/^SF[0-9]+$/.test(number)){
+
+add("sfexpress","Resembles an SF Express reference.");
+
+}
+
+if(/^[A-Z]{2}[0-9]{9}[A-Z]{2}$/.test(number)){
+
+const suffix=number.slice(-2);
+
+const postalCountries={
+
+US:"usps",
+
+GB:"royalmail",
+
+CA:"canadapost",
+
+AU:"auspost",
+
+NZ:"nzpost",
+
+JP:"japanpost",
+
+CN:"chinapost",
+
+HK:"hongkongpost",
+
+IN:"indiapost",
+
+SG:"singpost",
+
+KR:"koreapost",
+
+MY:"posmalaysia",
+
+TH:"thailandpost",
+
+VN:"vnpost",
+
+DE:"deutschepost",
+
+FR:"laposte",
+
+IT:"posteitaliane",
+
+ES:"correos",
+
+NL:"postnl",
+
+BE:"bpost",
+
+CH:"swisspost",
+
+AT:"austriapost",
+
+FI:"posti",
+
+PT:"ctt",
+
+PL:"pocztapolska",
+
+BR:"correios",
+
+AR:"correoargentino",
+
+CL:"correoschile",
+
+MX:"correosmexico",
+
+AE:"emiratespost",
+
+SA:"spl",
+
+IL:"israelpost",
+
+EG:"egyptpost",
+
+ZA:"sapost",
+
+KE:"postakenya"
+
+};
+
+if(postalCountries[suffix]){
+
+add(postalCountries[suffix],"Resembles an international postal identifier ending in "+suffix+".");
+
+}
+
+}
+
+return suggestions;
+
+}
+
+let currentTracking=null;
+
+function runTracking(raw,selected="auto"){
+
+const number=normalizeTracking(raw);
+
+$("trackingResults").innerHTML="";
+
+$("trackingSaveArea").classList.add("hidden");
+
+currentTracking=null;
+
+if(!validTracking(number)){
+
+$("trackingStatus").textContent="Enter a valid alphanumeric tracking number containing 5 to 100 characters.";
+
+return;
+
+}
+
+$("trackingNumber").value=number;
+
+let suggestions=[];
+
+if(selected!=="auto"&&carrierMap.has(selected)){
+
+suggestions=[{
+
+id:selected,
+
+reason:"Carrier selected by you."
+
+}];
+
+}else{
+
+suggestions=suggestCarriers(number);
+
+}
+
+currentTracking={
+
+number,
+
+carrier:selected!=="auto"&&carrierMap.has(selected)?selected:"auto"
+
+};
+
+if(suggestions.length){
+
+$("trackingStatus").textContent=
+
+suggestions.length+" possible carrier option"+
+
+(suggestions.length===1?"":"s")+
+
+". Select the correct carrier to view official tracking.";
+
+$("trackingResults").innerHTML=suggestions.map(item=>{
+
+const carrier=carrierMap.get(item.id);
+
+return '<div class="result">'+
+
+'<span class="category">'+escapeHTML(carrier.country)+'</span>'+
+
+'<h3>'+escapeHTML(carrier.name)+'</h3>'+
+
+'<p class="small">'+escapeHTML(item.reason)+'</p>'+
+
+'<div class="actions">'+
+
+linkHTML(carrierTrackingURL(carrier,number),"Open Official Tracking","primary")+
+
+'<button class="btn secondary btn-small" data-select-carrier="'+escapeHTML(carrier.id)+'">Use This Carrier</button>'+
+
+'<button class="btn secondary btn-small" data-copy-tracking="'+escapeHTML(number)+'">Copy Number</button>'+
+
+'</div></div>';
+
+}).join("");
+
+}else{
+
+$("trackingStatus").textContent=
+
+"No reliable carrier suggestion was found. Select your carrier manually or use an independent tracking service.";
+
+}
+
+$("trackingResults").innerHTML+=
+
+'<div class="result">'+
+
+'<h3>Additional Tracking Options</h3>'+
+
+'<p class="small">These independent services may help identify the carrier. Their own privacy policies and terms apply.</p>'+
+
+'<div class="actions">'+
+
+linkHTML("https://t.17track.net/en#nums="+encodeURIComponent(number),"17TRACK")+
+
+linkHTML("https://parcelsapp.com/en/tracking/"+encodeURIComponent(number),"ParcelsApp")+
+
+linkHTML("https://www.aftership.com/track","AfterShip")+
+
+'</div></div>';
+
+$("trackingSaveArea").classList.remove("hidden");
+
+}
+
+$("heroTrackingForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+$("trackingCarrier").value="auto";
+
+runTracking($("heroTrackingNumber").value);
+
+$("tracking").scrollIntoView({behavior:"smooth"});
+
+});
+
+$("trackingForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+runTracking($("trackingNumber").value,$("trackingCarrier").value);
+
+});
+
+$("trackingResults").addEventListener("click",event=>{
+
+const selectButton=event.target.closest("[data-select-carrier]");
+
+const copyButton=event.target.closest("[data-copy-tracking]");
+
+if(selectButton&&currentTracking){
+
+$("trackingCarrier").value=selectButton.dataset.selectCarrier;
+
+runTracking(currentTracking.number,selectButton.dataset.selectCarrier);
+
+}
+
+if(copyButton){
+
+copyText(copyButton.dataset.copyTracking);
+
+}
+
+});
+
+$("pasteTracking").addEventListener("click",async()=>{
+
+try{
+
+$("trackingNumber").value=await navigator.clipboard.readText();
+
+}catch(error){
+
+toast("Clipboard access unavailable. Paste the number manually.");
+
+$("trackingNumber").focus();
+
+}
+
+});
+
+/* MY PACKAGES */
+
+let packages=storage.get("packages",[]);
+
+if(!Array.isArray(packages))packages=[];
+
+packages=packages.filter(item=>
+
+item&&typeof item.number==="string"&&validTracking(item.number)
+
+);
+
+function renderPackages(){
+
+const query=$("packageSearch").value.trim().toLowerCase();
+
+const items=packages.filter(item=>{
+
+const carrier=carrierMap.get(item.carrier);
+
+return (
+
+item.number+" "+
+
+(item.label||"")+" "+
+
+(carrier?carrier.name:"Unknown carrier")
+
+).toLowerCase().includes(query);
+
+});
+
+$("packageCount").textContent=
+
+packages.length+" Saved Package"+(packages.length===1?"":"s");
+
+if(!items.length){
+
+$("packageList").innerHTML=
+
+'<div class="result" style="margin-bottom:20px"><p style="margin:0">'+
+
+(packages.length?"No matching packages.":"No saved packages yet. Add a tracking number to begin.")+
+
+'</p></div>';
+
+return;
+
+}
+
+$("packageList").innerHTML=items.slice().reverse().map(item=>{
+
+const carrier=carrierMap.get(item.carrier);
+
+return '<article class="package-item">'+
+
+'<span class="category">'+escapeHTML(carrier?carrier.name:"Carrier not selected")+'</span>'+
+
+'<h3>'+escapeHTML(item.label||"Saved Package")+'</h3>'+
+
+'<div class="package-number">'+escapeHTML(item.number)+'</div>'+
+
+'<p>Saved '+escapeHTML(new Date(item.created).toLocaleString())+'</p>'+
+
+'<div class="actions">'+
+
+'<button class="btn primary btn-small" data-open-package="'+escapeHTML(item.id)+'">Track Package</button>'+
+
+(carrier?linkHTML(carrierTrackingURL(carrier,item.number),"Official Carrier"):"")+
+
+'<button class="btn secondary btn-small" data-copy-package="'+escapeHTML(item.id)+'">Copy Number</button>'+
+
+'<button class="btn danger btn-small" data-delete-package="'+escapeHTML(item.id)+'">Remove</button>'+
+
+'</div></article>';
+
+}).join("");
+
+}
+
+$("savePackage").addEventListener("click",()=>{
+
+if(!currentTracking)return;
+
+const existing=packages.find(item=>
+
+item.number===currentTracking.number&&item.carrier===currentTracking.carrier
+
+);
+
+if(existing){
+
+toast("This tracking reference is already saved.");
+
+return;
+
+}
+
+packages.push({
+
+id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+
+number:currentTracking.number,
+
+carrier:currentTracking.carrier,
+
+label:$("packageLabel").value.trim(),
+
+created:Date.now()
+
+});
+
+const saved=storage.set("packages",packages);
+
+$("packageLabel").value="";
+
+renderPackages();
+
+toast(saved?"Package saved locally.":"Package saved for this session only.");
+
+});
+
+$("packageSearch").addEventListener("input",renderPackages);
+
+$("packageList").addEventListener("click",event=>{
+
+const button=event.target.closest("button");
+
+if(!button)return;
+
+const id=button.dataset.openPackage||
+
+button.dataset.copyPackage||
+
+button.dataset.deletePackage;
+
+if(!id)return;
+
+const item=packages.find(entry=>entry.id===id);
+
+if(!item)return;
+
+if(button.dataset.openPackage){
+
+$("trackingCarrier").value=carrierMap.has(item.carrier)?item.carrier:"auto";
+
+runTracking(item.number,$("trackingCarrier").value);
+
+$("tracking").scrollIntoView({behavior:"smooth"});
+
+}
+
+if(button.dataset.copyPackage){
+
+copyText(item.number);
+
+}
+
+if(button.dataset.deletePackage){
+
+if(!confirm("Remove this saved package?"))return;
+
+packages=packages.filter(entry=>entry.id!==id);
+
+storage.set("packages",packages);
+
+renderPackages();
+
+}
+
+});
+
+$("clearPackages").addEventListener("click",()=>{
+
+if(!packages.length){
+
+toast("No saved packages.");
+
+return;
+
+}
+
+if(!confirm("Remove all saved packages from this browser?"))return;
+
+packages=[];
+
+storage.remove("packages");
+
+renderPackages();
+
+toast("Saved packages cleared.");
+
+});
+
+$("exportPackages").addEventListener("click",()=>{
+
+if(!packages.length){
+
+toast("No packages to export.");
+
+return;
+
+}
+
+const text=[
+
+"4PKG.COM — SAVED PACKAGES",
+
+"Exported "+new Date().toLocaleString(),
+
+"",
+
+...packages.map(item=>{
+
+const carrier=carrierMap.get(item.carrier);
+
+return [
+
+item.label||"Saved Package",
+
+"Tracking: "+item.number,
+
+"Carrier: "+(carrier?carrier.name:"Not selected"),
+
+"Saved: "+new Date(item.created).toLocaleString(),
+
+""
+
+].join("\n");
+
+})
+
+].join("\n");
+
+downloadText("4PKG-Saved-Packages.txt",text);
+
+});
+
+renderPackages();
+
+/* SHIPPING RATE RESOURCES */
+
+const rateResources=[
+
+["USPS","United States","Official postal price calculator.","https://postcalc.usps.com/"],
+
+["UPS","Worldwide","Official shipping time and cost resources.","https://www.ups.com/"],
+
+["FedEx","Worldwide","Official shipping rate and service resources.","https://www.fedex.com/"],
+
+["DHL","Worldwide","International express shipping resources.","https://www.dhl.com/"],
+
+["Canada Post","Canada","Official postal shipping resources.","https://www.canadapost-postescanada.ca/"],
+
+["Royal Mail","United Kingdom","Postal rates and parcel shipping.","https://www.royalmail.com/"],
+
+["Australia Post","Australia","Domestic and international postage resources.","https://auspost.com.au/"],
+
+["Aramex","International","Express delivery and shipping resources.","https://www.aramex.com/"]
+
+];
+
+function renderResourceCards(items,target,label){
+
+$(target).innerHTML=items.map(item=>
+
+'<article class="carrier-card">'+
+
+'<span class="category">'+escapeHTML(item[1])+'</span>'+
+
+'<h3>'+escapeHTML(item[0])+'</h3>'+
+
+'<p>'+escapeHTML(item[2])+'</p>'+
+
+linkHTML(item[3],label,"primary")+
+
+'</article>'
+
+).join("");
+
+}
+
+renderResourceCards(rateResources,"rateGrid","Official Shipping Rates");
+
+$("shippingForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const from=$("shipFrom").value.trim();
+
+const to=$("shipTo").value.trim();
+
+const weight=$("shipWeight").value;
+
+const unit=$("shipWeightUnit").value;
+
+const service=$("shipService").value;
+
+const summary="From: "+from+" | To: "+to+" | Weight: "+weight+" "+unit+" | Service: "+service;
+
+$("shippingSummary").textContent=summary;
+
+$("shippingWeb").href="https://www.google.com/search?q="+
+
+encodeURIComponent(service+" from "+from+" to "+to);
+
+$("shippingResults").classList.remove("hidden");
+
+});
+
+$("copyShipping").addEventListener("click",()=>{
+
+copyText($("shippingSummary").textContent);
+
+});
+
+/* SHIPPING LOCATION FINDER */
+
+function showLocationSearch(location,coordinates=null){
+
+const type=$("locationType").value;
+
+const place=location.trim()||"near me";
+
+const query=type+" "+place;
+
+const encoded=encodeURIComponent(query);
+
+let google="https://www.google.com/maps/search/?api=1&query="+encoded;
+
+let apple="https://maps.apple.com/?q="+encoded;
+
+let bing="https://www.bing.com/maps?q="+encoded;
+
+if(coordinates){
+
+const lat=coordinates.lat.toFixed(5);
+
+const lon=coordinates.lon.toFixed(5);
+
+google="https://www.google.com/maps/search/"+
+
+encodeURIComponent(type)+"/@"+lat+","+lon+",13z";
+
+apple="https://maps.apple.com/?q="+
+
+encodeURIComponent(type)+"&sll="+lat+","+lon;
+
+bing="https://www.bing.com/maps?q="+
+
+encodeURIComponent(type)+"&cp="+lat+"~"+lon+"&lvl=13";
+
+}
+
+$("locationGoogle").href=google;
+
+$("locationApple").href=apple;
+
+$("locationBing").href=bing;
+
+$("locationWeb").href="https://www.google.com/search?q="+encoded;
+
+$("locationTitle").textContent=type+" — "+place;
+
+$("locationResults").classList.remove("hidden");
+
+$("locationStatus").textContent=
+
+"Search ready. Choose a map provider to view actual locations.";
+
+}
+
+$("locatorForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+showLocationSearch($("locationInput").value);
+
+});
+
+$("locationGPS").addEventListener("click",async()=>{
+
+$("locationGPS").disabled=true;
+
+$("locationStatus").textContent="Requesting your location...";
+
+try{
+
+const coordinates=await getPosition();
+
+showLocationSearch("near your current location",coordinates);
+
+}catch(error){
+
+showLocationSearch($("locationInput").value);
+
+$("locationStatus").textContent=
+
+"GPS unavailable or permission denied. Enter a city or use an external map search.";
+
+}finally{
+
+$("locationGPS").disabled=false;
+
+}
+
+});
+
+const officialLocators=[
+
+["USPS Locations","https://tools.usps.com/locations/"],
+
+["UPS Locations","https://www.ups.com/dropoff/"],
+
+["FedEx Locations","https://local.fedex.com/"],
+
+["DHL Service Points","https://locator.dhl.com/"],
+
+["Canada Post","https://www.canadapost-postescanada.ca/"],
+
+["Royal Mail","https://www.royalmail.com/"],
+
+["Australia Post","https://auspost.com.au/"]
+
+];
+
+function renderLinkRows(items,target){
+
+$(target).innerHTML=items.map(item=>
+
+'<div style="padding:12px 0;border-bottom:1px solid var(--border)">'+
+
+linkHTML(item[1],item[0])+
+
+'</div>'
+
+).join("");
+
+}
+
+renderLinkRows(officialLocators,"officialLocators");
+
+/* DIMENSIONAL WEIGHT */
+
+$("dimensionUnit").addEventListener("change",()=>{
+
+$("dimDivisor").value=
+
+$("dimensionUnit").value==="imperial"?"139":"5000";
+
+$("dimensionResults").classList.add("hidden");
+
+});
+
+$("dimensionForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const length=Number($("length").value);
+
+const width=Number($("width").value);
+
+const height=Number($("height").value);
+
+const actual=Number($("actualWeight").value);
+
+const divisor=Number($("dimDivisor").value);
+
+if([length,width,height,actual,divisor].some(value=>!Number.isFinite(value)||value<=0)){
+
+toast("Enter valid positive measurements.");
+
+return;
+
+}
+
+const imperial=$("dimensionUnit").value==="imperial";
+
+const unit=imperial?"lb":"kg";
+
+const volumeUnit=imperial?"in³":"cm³";
+
+const volume=length*width*height;
+
+const dimensional=volume/divisor;
+
+const billable=Math.max(actual,dimensional);
+
+$("volumeResult").textContent=formatNumber(volume)+" "+volumeUnit;
+
+$("dimWeightResult").textContent=formatNumber(dimensional)+" "+unit;
+
+$("actualWeightResult").textContent=formatNumber(actual)+" "+unit;
+
+$("billableWeightResult").textContent=formatNumber(billable)+" "+unit;
+
+$("dimensionResults").classList.remove("hidden");
+
+});
+
+/* SHIPPING COST */
+
+$("costForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const currency=$("currency").value;
+
+const base=Number($("baseCost").value);
+
+const packing=Number($("packingCost").value);
+
+const extra=Number($("extraCost").value);
+
+const count=Number($("itemCount").value);
+
+if([base,packing,extra].some(value=>!Number.isFinite(value)||value<0)||!Number.isInteger(count)||count<1){
+
+toast("Enter valid costs and item quantity.");
+
+return;
+
+}
+
+const total=base+packing+extra;
+
+$("totalCostResult").textContent=formatCurrency(total,currency);
+
+$("perItemResult").textContent=formatCurrency(total/count,currency);
+
+$("costResults").classList.remove("hidden");
+
+});
+
+/* MEASUREMENT CONVERTER */
+
+const conversions={
+
+"in-cm":[2.54,"cm"],
+
+"cm-in":[1/2.54,"in"],
+
+"lb-kg":[0.45359237,"kg"],
+
+"kg-lb":[1/0.45359237,"lb"],
+
+"oz-g":[28.349523125,"g"],
+
+"g-oz":[1/28.349523125,"oz"],
+
+"ft-m":[0.3048,"m"],
+
+"m-ft":[1/0.3048,"ft"]
+
+};
+
+$("conversionForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const value=Number($("conversionValue").value);
+
+const conversion=conversions[$("conversionType").value];
+
+if(!Number.isFinite(value)||value<0||!conversion)return;
+
+$("conversionOutput").textContent=
+
+formatNumber(value*conversion[0],4)+" "+conversion[1];
+
+$("conversionResults").classList.remove("hidden");
+
+});
+
+/* LENGTH PLUS GIRTH */
+
+$("girthForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const sides=[
+
+Number($("girthLength").value),
+
+Number($("girthWidth").value),
+
+Number($("girthHeight").value)
+
+].sort((a,b)=>b-a);
+
+if(sides.some(value=>!Number.isFinite(value)||value<=0)){
+
+toast("Enter valid package measurements.");
+
+return;
+
+}
+
+const total=sides[0]+2*(sides[1]+sides[2]);
+
+$("girthOutput").textContent=
+
+formatNumber(total)+" "+$("girthUnit").value;
+
+$("girthResults").classList.remove("hidden");
+
+});
+
+/* INTERNATIONAL SHIPPING */
+
+const customsResources=[
+
+["US Customs and Border Protection","https://www.cbp.gov/"],
+
+["US International Trade Administration","https://www.trade.gov/"],
+
+["European Union Access2Markets","https://trade.ec.europa.eu/access-to-markets/"],
+
+["United Kingdom Government","https://www.gov.uk/import-goods-into-uk"],
+
+["Canada Border Services Agency","https://www.cbsa-asfc.gc.ca/"],
+
+["Australian Border Force","https://www.abf.gov.au/"],
+
+["World Customs Organization","https://www.wcoomd.org/"],
+
+["Universal Postal Union","https://www.upu.int/"]
+
+];
+
+renderLinkRows(customsResources,"customsGrid");
+
+$("internationalForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const query=
+
+$("internationalTopic").value+
+
+" shipping from "+$("originCountry").value.trim()+
+
+" to "+$("destinationCountry").value.trim()+
+
+" official government requirements";
+
+$("internationalSearch").href=
+
+"https://www.google.com/search?q="+encodeURIComponent(query);
+
+$("internationalResults").classList.remove("hidden");
+
+});
+
+/* PACKAGING SEARCH */
+
+$("packagingForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const type=$("packagingType").value;
+
+const location=$("packagingLocation").value.trim();
+
+$("packagingShopping").href=
+
+"https://www.google.com/search?tbm=shop&q="+encodeURIComponent(type);
+
+$("packagingMaps").href=
+
+"https://www.google.com/maps/search/?api=1&query="+
+
+encodeURIComponent(type+" "+(location||"near me"));
+
+$("packagingResults").classList.remove("hidden");
+
+});
+
+/* PACKAGING CHECKLIST */
+
+const checklist=[
+
+"Confirm the item is permitted by the carrier.",
+
+"Choose a strong box of appropriate size.",
+
+"Protect fragile items with suitable cushioning.",
+
+"Fill empty spaces to reduce movement.",
+
+"Seal the package securely.",
+
+"Remove obsolete labels and barcodes.",
+
+"Confirm the recipient's complete address.",
+
+"Confirm the return address.",
+
+"Measure and weigh the finished package.",
+
+"Retain the shipping receipt and tracking number."
+
+];
+
+let checkedItems=storage.get("checklist",[]);
+
+if(!Array.isArray(checkedItems))checkedItems=[];
+
+function renderChecklist(){
+
+$("packingChecklist").innerHTML=checklist.map((item,index)=>
+
+'<label style="display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-weight:500">'+
+
+'<input type="checkbox" data-checklist="'+index+'" '+
+
+(checkedItems.includes(index)?"checked":"")+
+
+' style="width:19px;min-height:19px;height:19px;flex-shrink:0;accent-color:#38bdf8;margin-top:3px">'+
+
+'<span>'+escapeHTML(item)+'</span></label>'
+
+).join("");
+
+$("checklistStatus").textContent=
+
+checkedItems.length+" of "+checklist.length+" completed.";
+
+}
+
+$("packingChecklist").addEventListener("change",event=>{
+
+const input=event.target.closest("[data-checklist]");
+
+if(!input)return;
+
+const index=Number(input.dataset.checklist);
+
+if(input.checked){
+
+if(!checkedItems.includes(index))checkedItems.push(index);
+
+}else{
+
+checkedItems=checkedItems.filter(item=>item!==index);
+
+}
+
+storage.set("checklist",checkedItems);
+
+$("checklistStatus").textContent=
+
+checkedItems.length+" of "+checklist.length+" completed.";
+
+});
+
+$("resetChecklist").addEventListener("click",()=>{
+
+checkedItems=[];
+
+storage.remove("checklist");
+
+renderChecklist();
+
+});
+
+renderChecklist();
+
+/* RETURNS CENTER */
+
+const returnResources=[
+
+["Amazon","Online Marketplace","Official customer service and return resources.","https://www.amazon.com/gp/help/customer/display.html"],
+
+["Walmart","Retail","Official help and return information.","https://www.walmart.com/help"],
+
+["Target","Retail","Official customer help and returns.","https://help.target.com/"],
+
+["eBay","Online Marketplace","Buyer help and return information.","https://www.ebay.com/help/home"],
+
+["Best Buy","Electronics","Official customer service and returns.","https://www.bestbuy.com/"],
+
+["Costco","Retail","Official customer service resources.","https://customerservice.costco.com/"],
+
+["Home Depot","Home Improvement","Official return and customer service information.","https://www.homedepot.com/"],
+
+["Etsy","Online Marketplace","Marketplace help and purchase assistance.","https://help.etsy.com/"]
+
+];
+
+renderResourceCards(returnResources,"returnsGrid","Return Resources");
+
+$("returnForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const query=$("retailerName").value.trim()+" "+$("returnTopic").value;
+
+$("returnSearch").href=
+
+"https://www.google.com/search?q="+encodeURIComponent(query);
+
+$("returnResults").classList.remove("hidden");
+
+});
+
+/* MISSING PACKAGE ASSISTANCE */
+
+const missingAdvice={
+
+delivered:[
+
+"Check the carrier's official tracking details and delivery photo if available.",
+
+"Confirm the delivery address and check nearby safe delivery locations.",
+
+"Ask household members, building management or neighbors when appropriate.",
+
+"Contact the retailer or carrier to report the missing delivery."
+
+],
+
+delayed:[
+
+"Review the latest tracking event on the official carrier website.",
+
+"Check the carrier's service disruption notices.",
+
+"Contact the sender or carrier if the expected delivery window has passed."
+
+],
+
+damaged:[
+
+"Photograph the damaged package, contents and shipping label.",
+
+"Retain the original packaging and shipping materials.",
+
+"Contact the seller or carrier promptly for applicable claim instructions."
+
+],
+
+lost:[
+
+"Confirm the tracking number and shipment acceptance details.",
+
+"Contact the sender and carrier to request a shipment investigation.",
+
+"Review the applicable claim deadlines and documentation requirements."
+
+],
+
+address:[
+
+"Contact the sender or carrier immediately through official channels.",
+
+"Ask whether an authorized address correction or delivery interception is available.",
+
+"Do not pay an unexpected address correction fee through an unfamiliar message."
+
+],
+
+stolen:[
+
+"Confirm that the carrier delivered to the correct address.",
+
+"Preserve any available delivery photographs or security footage.",
+
+"Contact the retailer and carrier.",
+
+"Consider reporting suspected theft to the appropriate local authorities."
+
+]
+
+};
+
+$("missingForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const carrier=carrierMap.get($("missingCarrier").value);
+
+const issue=$("missingIssue").value;
+
+if(!carrier||!missingAdvice[issue])return;
+
+$("missingAdvice").innerHTML=
+
+'<ol>'+missingAdvice[issue].map(item=>'<li style="margin-bottom:9px">'+escapeHTML(item)+'</li>').join("")+'</ol>';
+
+$("missingOfficial").href=carrier.url;
+
+$("missingSearch").href=
+
+"https://www.google.com/search?q="+
+
+encodeURIComponent(carrier.name+" official missing damaged package claim instructions");
+
+$("missingResults").classList.remove("hidden");
+
+});
+
+/* CARRIER DIRECTORY SEARCH */
+
+let favorites=storage.get("favorites",[]);
+
+if(!Array.isArray(favorites))favorites=[];
+
+let directoryCategory="All";
+
+const directoryCategories=[
+
+"All",
+
+"Global",
+
+"North America",
+
+"South America",
+
+"Europe",
+
+"Asia",
+
+"Middle East",
+
+"Africa",
+
+"Oceania",
+
+"Freight",
+
+"Favorites"
+
+];
+
+$("directoryFilters").innerHTML=directoryCategories.map(category=>
+
+'<button class="filter '+(category==="All"?"active":"")+
+
+'" data-category="'+escapeHTML(category)+'">'+escapeHTML(category)+'</button>'
+
+).join("");
+
+function renderDirectory(){
+
+const query=$("directorySearch").value.trim().toLowerCase();
+
+const words=query.split(/\s+/).filter(Boolean);
+
+const items=sortedCarriers.filter(carrier=>{
+
+const categoryMatch=
+
+directoryCategory==="All"||
+
+directoryCategory===carrier.region||
+
+(directoryCategory==="Favorites"&&favorites.includes(carrier.id));
+
+const haystack=(
+
+carrier.name+" "+carrier.region+" "+carrier.country+" "+carrier.description
+
+).toLowerCase();
+
+return categoryMatch&&words.every(word=>haystack.includes(word));
+
+});
+
+$("directoryStatus").textContent=
+
+items.length+" of "+carriers.length+" carrier resources displayed.";
+
+if(!items.length){
+
+$("directoryGrid").innerHTML=
+
+'<div class="result"><h3>No matching carriers</h3><p>Try a different search term or choose All.</p></div>';
+
+return;
+
+}
+
+$("directoryGrid").innerHTML=items.map(carrier=>{
+
+const saved=favorites.includes(carrier.id);
+
+return '<article class="carrier-card">'+
+
+'<button class="favorite '+(saved?"saved":"")+
+
+'" data-favorite="'+escapeHTML(carrier.id)+
+
+'" aria-label="'+(saved?"Remove favorite":"Save favorite")+
+
+'" aria-pressed="'+saved+'">'+(saved?"★":"☆")+'</button>'+
+
+'<div class="carrier-mark">'+escapeHTML(carrier.mark)+'</div>'+
+
+'<span class="category">'+escapeHTML(carrier.region)+'</span>'+
+
+'<h3>'+escapeHTML(carrier.name)+'</h3>'+
+
+'<p>'+escapeHTML(carrier.description)+'</p>'+
+
+'<div class="actions">'+
+
+linkHTML(carrier.url,"Official Website")+
+
+'<button class="btn primary btn-small" data-track-carrier="'+escapeHTML(carrier.id)+'">Track</button>'+
+
+'</div></article>';
+
+}).join("");
+
+}
+
+$("directorySearch").addEventListener("input",renderDirectory);
+
+$("directoryFilters").addEventListener("click",event=>{
+
+const button=event.target.closest("[data-category]");
+
+if(!button)return;
+
+directoryCategory=button.dataset.category;
+
+document.querySelectorAll("#directoryFilters .filter").forEach(item=>
+
+item.classList.remove("active")
+
+);
+
+button.classList.add("active");
+
+renderDirectory();
+
+});
+
+$("directoryGrid").addEventListener("click",event=>{
+
+const favorite=event.target.closest("[data-favorite]");
+
+const track=event.target.closest("[data-track-carrier]");
+
+if(favorite){
+
+const id=favorite.dataset.favorite;
+
+if(favorites.includes(id)){
+
+favorites=favorites.filter(value=>value!==id);
+
+}else{
+
+favorites.push(id);
+
+}
+
+storage.set("favorites",favorites);
+
+renderDirectory();
+
+}
+
+if(track){
+
+$("trackingCarrier").value=track.dataset.trackCarrier;
+
+$("tracking").scrollIntoView({behavior:"smooth"});
+
+if(validTracking(normalizeTracking($("trackingNumber").value))){
+
+runTracking($("trackingNumber").value,track.dataset.trackCarrier);
+
+}else{
+
+$("trackingResults").innerHTML="";
+
+$("trackingSaveArea").classList.add("hidden");
+
+currentTracking=null;
+
+$("trackingStatus").textContent="Enter your tracking number for the selected carrier.";
+
+$("trackingNumber").focus();
+
+}
+
+}
+
+});
+
+renderDirectory();
+
+/* BUSINESS SHIPPING RESOURCES */
+
+const businessResources=[
+
+["ShipStation","Shipping Software","E-commerce shipping and order management resources.","https://www.shipstation.com/"],
+
+["Shippo","Shipping Technology","Multi-carrier shipping software and services.","https://goshippo.com/"],
+
+["Easyship","International Shipping","E-commerce shipping and logistics technology.","https://www.easyship.com/"],
+
+["Pirate Ship","Shipping Software","Online shipping label and postage services.","https://www.pirateship.com/"],
+
+["ShipBob","Fulfillment","E-commerce warehousing and fulfillment services.","https://www.shipbob.com/"],
+
+["Flexport","Freight Technology","International freight and supply chain resources.","https://www.flexport.com/"],
+
+["Shopify","E-Commerce","Online commerce and business shipping resources.","https://www.shopify.com/"],
+
+["AfterShip","Tracking Technology","Shipment tracking and post-purchase technology.","https://www.aftership.com/"],
+
+["17TRACK","Tracking Technology","Multi-carrier package tracking resources.","https://www.17track.net/"],
+
+["Freightos","Freight Technology","International freight booking and rate resources.","https://www.freightos.com/"],
+
+["Uline","Packaging Supplies","Shipping, warehouse and industrial supplies.","https://www.uline.com/"],
+
+["GS1","Business Standards","Global identification and barcode standards.","https://www.gs1.org/"]
+
+];
+
+renderResourceCards(businessResources,"businessGrid","Explore Services");
+
+$("businessForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const query=$("businessService").value+" "+$("businessLocation").value.trim();
+
+$("businessSearch").href=
+
+"https://www.google.com/search?q="+encodeURIComponent(query);
+
+$("businessMaps").href=
+
+"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query);
+
+$("businessResults").classList.remove("hidden");
+
+});
+
+/* AUTOMATIC SHIPPING NEWS */
+
+let newsTopic="shipping logistics parcel delivery";
+
+let newsRequest=0;
+
+function renderNews(items){
+
+const valid=items.filter(item=>item.title&&safeURL(item.link));
+
+$("newsGrid").innerHTML=valid.slice(0,12).map(item=>{
+
+const date=new Date(item.pubDate);
+
+const dateLabel=Number.isNaN(date.getTime())?"":date.toLocaleDateString();
+
+return '<article class="card news-card">'+
+
+'<span class="category">Logistics News</span>'+
+
+'<span class="news-date">'+escapeHTML(dateLabel)+'</span>'+
+
+'<h3>'+escapeHTML(item.title)+'</h3>'+
+
+'<a href="'+escapeHTML(safeURL(item.link))+
+
+'" target="_blank" rel="noopener noreferrer">Read Article →</a>'+
+
+'</article>';
+
+}).join("");
+
+return valid.length;
+
+}
+
+function renderNewsFallback(){
+
+const sources=[
+
+["Google News","Current shipping and logistics headlines.","https://news.google.com/search?q="+encodeURIComponent(newsTopic)],
+
+["FreightWaves","Freight and transportation industry reporting.","https://www.freightwaves.com/"],
+
+["Supply Chain Dive","Supply chain and logistics industry news.","https://www.supplychaindive.com/"],
+
+["The Loadstar","International freight and logistics reporting.","https://theloadstar.com/"],
+
+["Transport Topics","Transportation and trucking industry news.","https://www.ttnews.com/"],
+
+["Air Cargo News","International air freight reporting.","https://www.aircargonews.net/"],
+
+["Maritime Executive","Maritime transportation and shipping news.","https://maritime-executive.com/"],
+
+["USPS Newsroom","Official United States Postal Service news.","https://about.usps.com/newsroom/"]
+
+];
+
+$("newsGrid").innerHTML=sources.map(item=>
+
+'<article class="card news-card">'+
+
+'<span class="category">Direct News Source</span>'+
+
+'<h3>'+escapeHTML(item[0])+'</h3>'+
+
+'<p>'+escapeHTML(item[1])+'</p>'+
+
+'<a href="'+escapeHTML(item[2])+'" target="_blank" rel="noopener noreferrer">Visit News Source →</a>'+
+
+'</article>'
+
+).join("");
+
+}
+
+async function loadNews(){
+
+const request=++newsRequest;
+
+const topic=newsTopic;
+
+$("newsStatus").textContent="Retrieving current headlines...";
+
+$("moreNews").href=
+
+"https://news.google.com/search?q="+encodeURIComponent(topic);
+
+const rss=
+
+"https://news.google.com/rss/search?q="+
+
+encodeURIComponent(topic+" when:14d")+
+
+"&hl=en-US&gl=US&ceid=US:en";
+
+try{
+
+const data=await fetchJSON(
+
+"https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss),
+
+12000
+
+);
+
+if(request!==newsRequest)return;
+
+if(data.status!=="ok"||!Array.isArray(data.items)||!data.items.length){
+
+throw new Error("Feed unavailable");
+
+}
+
+const items=data.items.map(item=>({
+
+title:item.title,
+
+link:item.link,
+
+pubDate:item.pubDate
+
+}));
+
+if(!renderNews(items))throw new Error("No valid articles");
+
+storage.set("news_"+topic,{
+
+time:Date.now(),
+
+items
+
+});
+
+$("newsStatus").textContent=
+
+"Headlines retrieved "+new Date().toLocaleTimeString();
+
+}catch(error){
+
+if(request!==newsRequest)return;
+
+const cached=storage.get("news_"+topic,null);
+
+if(
+
+cached&&
+
+Array.isArray(cached.items)&&
+
+Date.now()-cached.time<86400000&&
+
+renderNews(cached.items)
+
+){
+
+$("newsStatus").textContent=
+
+"Showing previously retrieved headlines from "+new Date(cached.time).toLocaleString();
+
+}else{
+
+renderNewsFallback();
+
+$("newsStatus").textContent=
+
+"Automatic feed unavailable. Current reporting remains accessible through the direct news source links.";
+
+}
+
+}
+
+}
+
+$("newsFilters").addEventListener("click",event=>{
+
+const button=event.target.closest("[data-topic]");
+
+if(!button)return;
+
+document.querySelectorAll("#newsFilters .filter").forEach(item=>
+
+item.classList.remove("active")
+
+);
+
+button.classList.add("active");
+
+newsTopic=button.dataset.topic;
+
+loadNews();
+
+});
+
+$("refreshNews").addEventListener("click",loadNews);
+
+setInterval(()=>{
+
+if(!document.hidden)loadNews();
+
+},900000);
+
+/* BUSINESS LISTING SUBMISSIONS */
+
+$("listingForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+if(!safeURL($("listingWebsite").value)){
+
+toast("Please enter a valid HTTP or HTTPS website.");
+
+return;
+
+}
+
+const body=[
+
+"4PKG.com Business Listing Submission",
+
+"",
+
+"Company: "+$("listingName").value.trim(),
+
+"Category: "+$("listingType").value,
+
+"Website: "+$("listingWebsite").value,
+
+"Location: "+$("listingLocation").value.trim(),
+
+"",
+
+"Description:",
+
+$("listingDescription").value.trim(),
+
+"",
+
+"Please review this company for inclusion in the 4PKG.com directory."
+
+].join("\n");
+
+window.location.href=
+
+"mailto:ALL4aim@hotmail.com?subject="+
+
+encodeURIComponent("4PKG.com Business Listing Submission")+
+
+"&body="+encodeURIComponent(body);
+
+});
+
+/* PRIVACY CONTROLS */
+
+$("clearLocalData").addEventListener("click",()=>{
+
+if(!confirm("Clear all saved packages, favorites, checklists and cached news from this browser?"))return;
+
+try{
+
+Object.keys(localStorage).filter(key=>
+
+key.startsWith("4pkg_")
+
+).forEach(key=>localStorage.removeItem(key));
+
+}catch(error){}
+
+packages=[];
+
+favorites=[];
+
+checkedItems=[];
+
+renderPackages();
+
+renderDirectory();
+
+renderChecklist();
+
+toast("4PKG local data cleared.");
+
+});
+
+/* ORIGINAL GRAPHIC FALLBACK */
+
+const fallbackSVG=
+
+'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">'+
+
+'<defs>'+
+
+'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'+
+
+'<stop stop-color="#081524"/>'+
+
+'<stop offset="1" stop-color="#164e63"/>'+
+
+'</linearGradient>'+
+
+'<pattern id="grid" width="65" height="65" patternUnits="userSpaceOnUse">'+
+
+'<path d="M65 0H0V65" fill="none" stroke="#38bdf8" stroke-width="1" opacity=".15"/>'+
+
+'</pattern>'+
+
+'</defs>'+
+
+'<rect width="1600" height="900" fill="url(#bg)"/>'+
+
+'<rect width="1600" height="900" fill="url(#grid)"/>'+
+
+'<circle cx="800" cy="360" r="270" fill="none" stroke="#38bdf8" stroke-width="2" opacity=".3"/>'+
+
+'<circle cx="800" cy="360" r="310" fill="none" stroke="#38bdf8" stroke-width="2" opacity=".15"/>'+
+
+'<g fill="none" stroke="#7dd3fc" stroke-width="8" stroke-linejoin="round">'+
+
+'<path d="M610 260L800 155L990 260V470L800 575L610 470Z"/>'+
+
+'<path d="M610 260L800 365L990 260M800 365V575M705 207L895 312"/>'+
+
+'</g>'+
+
+'<g fill="#38bdf8">'+
+
+'<circle cx="300" cy="200" r="8"/>'+
+
+'<circle cx="1300" cy="200" r="8"/>'+
+
+'<circle cx="300" cy="520" r="8"/>'+
+
+'<circle cx="1300" cy="520" r="8"/>'+
+
+'</g>'+
+
+'<g fill="none" stroke="#38bdf8" stroke-width="3" opacity=".6">'+
+
+'<path d="M300 200H480L610 260"/>'+
+
+'<path d="M1300 200H1120L990 260"/>'+
+
+'<path d="M300 520H480L610 470"/>'+
+
+'<path d="M1300 520H1120L990 470"/>'+
+
+'</g>'+
+
+'<text x="800" y="730" text-anchor="middle" font-family="Arial" font-size="105" font-weight="bold" fill="#ffffff">4PKG.COM</text>'+
+
+'<text x="800" y="790" text-anchor="middle" font-family="Arial" font-size="32" letter-spacing="6" fill="#7dd3fc">TRACK. SHIP. COMPARE. DELIVER.</text>'+
+
+'</svg>';
+
+const fallbackImage=
+
+"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(fallbackSVG);
+
+document.querySelectorAll("img").forEach(image=>{
+
+function useFallback(){
+
+if(image.dataset.fallback)return;
+
+image.dataset.fallback="true";
+
+image.src=fallbackImage;
+
+image.alt="4PKG.com logistics illustration";
+
+}
+
+image.addEventListener("error",useFallback);
+
+if(image.complete&&image.naturalWidth===0){
+
+useFallback();
+
+}
+
+});
+
+function verifyBackgrounds(){
+
+document.querySelectorAll(".hero,.image-banner").forEach(element=>{
+
+const background=getComputedStyle(element).backgroundImage;
+
+const match=background.match(/url\(["']?(https?:[^"')]+)["']?\)/);
+
+if(!match)return;
+
+const image=new Image();
+
+image.onerror=()=>{
+
+element.style.backgroundImage=
+
+'linear-gradient(90deg,rgba(5,13,24,.94),rgba(5,13,24,.45)),url("'+fallbackImage+'")';
+
+};
+
+image.src=match[1];
+
+});
+
+}
+
+verifyBackgrounds();
+
+/* INITIALIZATION */
+
+loadNews();
+
+</script>
+
+</body>
+</html>

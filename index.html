@@ -13,8 +13,9 @@
 <meta property="og:description" content="Your global shipping and delivery resource center. Track. Ship. Compare. Deliver.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://4pkg.com/">
-<meta property="og:image" content="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1600&q=90">
+<meta property="og:image" content="https://4pkg.com/4PKG.com.jpeg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://4pkg.com/4PKG.com.jpeg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +50,7 @@ No fabricated shipment status or delivery estimates.
 Saved packages remain in local browser storage.
 Shipping calculations are estimates, not carrier quotations.
 News depends on external feed availability.
-Photography is externally hosted.
+Main artwork is locally hosted as 4PKG.com.jpeg. Secondary graphics are inline symbols.
 Review image rights and external service terms before monetization.
 Trademark clearance and production browser testing remain unverified.
 -->
@@ -343,8 +344,8 @@ display:flex;
 align-items:center;
 background-color:#112e46;
 background-image:
-linear-gradient(90deg,rgba(5,13,24,.96),rgba(5,13,24,.7) 45%,rgba(5,13,24,.15)),
-url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2800&q=92');
+linear-gradient(90deg,rgba(5,13,24,.85),rgba(5,13,24,.35) 50%,rgba(5,13,24,.05)),
+url('./4PKG.com.jpeg');
 background-size:cover;
 background-position:center;
 overflow:hidden;
@@ -993,6 +994,10 @@ transition:none!important;
 
 }
 
+
+.logistics-graphic{height:250px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#20577c,#081524 75%);border-bottom:1px solid var(--border);font-size:92px;color:var(--blue)}
+.hero h1,.hero p{text-shadow:0 2px 12px #050d18}
+@media(max-width:560px){.logistics-graphic{height:220px}.hero{background-position:60% center}}
 </style>
 </head>
 
@@ -1249,9 +1254,7 @@ Tracking number formats can overlap between carriers. Suggestions are not confir
 
 <div class="photo-card">
 
-<img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1800&q=90"
-alt="Packages and delivery logistics"
-loading="lazy">
+<div class="logistics-graphic" role="img" aria-label="Packages and delivery logistics"><span aria-hidden="true">📦</span></div>
 
 <div class="photo-body">
 
@@ -1459,9 +1462,7 @@ Use the official calculators below and enter your shipment details. Rates are no
 
 <div class="photo-card">
 
-<img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1800&q=90"
-alt="Commercial transportation and logistics truck"
-loading="lazy">
+<div class="logistics-graphic" role="img" aria-label="Commercial transportation and logistics truck"><span aria-hidden="true">🚚</span></div>
 
 <div class="photo-body">
 
@@ -1970,7 +1971,7 @@ Compare this measurement with your carrier's current size limits.
 <div class="container">
 
 <div class="image-banner"
-style="background-image:url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2600&q=90')">
+style="background-image:url('./4PKG.com.jpeg')">
 
 <div class="image-banner-content">
 
@@ -1994,9 +1995,7 @@ Explore International Shipping
 
 <div class="photo-card">
 
-<img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1400&q=90"
-alt="International freight containers and cargo transportation"
-loading="lazy">
+<div class="logistics-graphic" role="img" aria-label="International freight containers and cargo transportation"><span aria-hidden="true">🚢</span></div>
 
 <div class="photo-body">
 
@@ -2022,9 +2021,7 @@ Explore international container shipping and maritime transportation.
 
 <div class="photo-card">
 
-<img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=90"
-alt="Aircraft in flight representing international air transportation"
-loading="lazy">
+<div class="logistics-graphic" role="img" aria-label="Aircraft in flight representing international air transportation"><span aria-hidden="true">✈</span></div>
 
 <div class="photo-body">
 
@@ -2050,9 +2047,7 @@ Discover expedited international cargo and air freight resources.
 
 <div class="photo-card">
 
-<img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=1400&q=90"
-alt="Warehouse and distribution logistics"
-loading="lazy">
+<div class="logistics-graphic" role="img" aria-label="Warehouse and distribution logistics"><span aria-hidden="true">▦</span></div>
 
 <div class="photo-body">
 
@@ -2174,9 +2169,7 @@ Discover shipping boxes, protective materials, mailing supplies and packaging gu
 
 <div class="photo-card">
 
-<img src="https://images.unsplash.com/photo-1607166452427-7e4477079cb9?auto=format&fit=crop&w=1400&q=90"
-alt="Shipping and packaging materials"
-loading="lazy">
+<div class="logistics-graphic" role="img" aria-label="Shipping and packaging materials"><span aria-hidden="true">📦</span></div>
 
 <div class="photo-body">
 
@@ -3009,7 +3002,7 @@ No account is required. Saved tracking numbers, package nicknames, favorites and
 </p>
 
 <p>
-Tracking numbers are transmitted to external services when you open their tracking links. Location information is optional and may be included in external map searches. External fonts, photographs, news feeds and linked services may receive standard browser request information. Hosting providers may maintain technical access logs.
+Tracking numbers are transmitted to external services when you open their tracking links. Location information is optional and may be included in external map searches. External fonts, news feeds and linked services may receive standard browser request information. Hosting providers may maintain technical access logs.
 </p>
 
 <button id="clearLocalData" class="btn secondary btn-small" style="margin-top:15px">
@@ -3053,7 +3046,7 @@ Third-party company names and trademarks belong to their respective owners. Thei
 <summary>Copyright and External Content</summary>
 
 <p>
-Third-party photographs, articles, trademarks and other content remain the property of their respective rights holders. News headlines link to their original publishers or news aggregation services. External photography is hosted through Unsplash image URLs.
+Third-party photographs, articles, trademarks and other content remain the property of their respective rights holders. News headlines link to their original publishers or news aggregation services. Main logistics artwork is supplied by the website owner and hosted locally.
 </p>
 
 </details>
